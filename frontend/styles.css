@@ -298,6 +298,7 @@ table.parts td.n { font-family: var(--mono); font-size: 12.5px; white-space: now
 .files li:first-child { border-top: 0; }
 .files a.dl { font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); color: var(--ink); }
 .files a.dl:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.files li.locked span.dl { font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 9px; border: 1px dashed var(--line); color: var(--ink); opacity: .5; cursor: not-allowed; }
 .files.locked a.dl { pointer-events: none; opacity: .35; }
 .approve { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px; }
 .approve label { margin: 0; }
