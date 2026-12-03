@@ -1,0 +1,8 @@
+.env
+.git
+.claude
+**/__pycache__
+backend/.venv
+backend/data
+backend/scad/node_modules
+docs

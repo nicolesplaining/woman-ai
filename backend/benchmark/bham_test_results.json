@@ -1,0 +1,338 @@
+{
+ "dataset": "BHaM population dataset, held-out test split (CC BY 4.0; Kaggle maximilliantdiaz/bham-biomechanics-hand-modeling-dataset)",
+ "reference": "BHaM manual landmark measurements on the same photos (hand length = middle fingertip to wrist-crease midpoint; hand breadth = knuckle edges P4-P33; wrist width = crease ends P3-P41)",
+ "method": "Fitted: Claude landmarks (3 answers, median), snapped to outline, calibrated on dev split",
+ "n_photos": 99,
+ "excluded_incomplete_reference": [
+  "P631"
+ ],
+ "claude_failures": {},
+ "auto_rule_failures": 3,
+ "all": {
+  "fitted_3_answers": {
+   "hand_length": {
+    "n": 99,
+    "mae_mm": 3.08,
+    "bias_mm": 0.39,
+    "p90_abs_mm": 5.79,
+    "within_2mm_pct": 41.4,
+    "within_3mm_pct": 59.6,
+    "within_5mm_pct": 86.9
+   },
+   "hand_breadth": {
+    "n": 99,
+    "mae_mm": 3.44,
+    "bias_mm": -0.72,
+    "p90_abs_mm": 7.44,
+    "within_2mm_pct": 42.4,
+    "within_3mm_pct": 56.6,
+    "within_5mm_pct": 80.8
+   },
+   "wrist_width": {
+    "n": 99,
+    "mae_mm": 2.59,
+    "bias_mm": -0.87,
+    "p90_abs_mm": 4.74,
+    "within_2mm_pct": 50.5,
+    "within_3mm_pct": 69.7,
+    "within_5mm_pct": 89.9
+   }
+  },
+  "fitted_1_answer": {
+   "hand_length": {
+    "n": 99,
+    "mae_mm": 3.05,
+    "bias_mm": 0.29,
+    "p90_abs_mm": 5.96,
+    "within_2mm_pct": 44.4,
+    "within_3mm_pct": 61.6,
+    "within_5mm_pct": 86.9
+   },
+   "hand_breadth": {
+    "n": 99,
+    "mae_mm": 3.86,
+    "bias_mm": -1.06,
+    "p90_abs_mm": 8.61,
+    "within_2mm_pct": 44.4,
+    "within_3mm_pct": 56.6,
+    "within_5mm_pct": 74.7
+   },
+   "wrist_width": {
+    "n": 99,
+    "mae_mm": 2.66,
+    "bias_mm": -1.0,
+    "p90_abs_mm": 4.7,
+    "within_2mm_pct": 48.5,
+    "within_3mm_pct": 69.7,
+    "within_5mm_pct": 90.9
+   }
+  },
+  "old_auto_rule": {
+   "hand_length": {
+    "n": 96,
+    "mae_mm": 24.21,
+    "bias_mm": -12.87,
+    "p90_abs_mm": 87.05,
+    "within_2mm_pct": 12.5,
+    "within_3mm_pct": 20.8,
+    "within_5mm_pct": 28.1
+   },
+   "hand_breadth": {
+    "n": 96,
+    "mae_mm": 25.16,
+    "bias_mm": -19.72,
+    "p90_abs_mm": 73.36,
+    "within_2mm_pct": 5.2,
+    "within_3mm_pct": 5.2,
+    "within_5mm_pct": 10.4
+   },
+   "wrist_width": {
+    "n": 96,
+    "mae_mm": 14.06,
+    "bias_mm": -1.88,
+    "p90_abs_mm": 45.65,
+    "within_2mm_pct": 32.3,
+    "within_3mm_pct": 42.7,
+    "within_5mm_pct": 51.0
+   }
+  },
+  "context_bham_photo_vs_tape": {
+   "hand_length": {
+    "n": 99,
+    "mae_mm": 11.79,
+    "bias_mm": 10.31,
+    "p90_abs_mm": 21.19,
+    "within_2mm_pct": 10.1,
+    "within_3mm_pct": 15.2,
+    "within_5mm_pct": 18.2
+   },
+   "hand_breadth": {
+    "n": 99,
+    "mae_mm": 6.29,
+    "bias_mm": 4.16,
+    "p90_abs_mm": 11.69,
+    "within_2mm_pct": 17.2,
+    "within_3mm_pct": 25.3,
+    "within_5mm_pct": 44.4
+   }
+  }
+ },
+ "women": {
+  "fitted_3_answers": {
+   "hand_length": {
+    "n": 49,
+    "mae_mm": 2.88,
+    "bias_mm": 0.34,
+    "p90_abs_mm": 6.54,
+    "within_2mm_pct": 40.8,
+    "within_3mm_pct": 57.1,
+    "within_5mm_pct": 85.7
+   },
+   "hand_breadth": {
+    "n": 49,
+    "mae_mm": 3.12,
+    "bias_mm": -0.12,
+    "p90_abs_mm": 6.4,
+    "within_2mm_pct": 44.9,
+    "within_3mm_pct": 65.3,
+    "within_5mm_pct": 85.7
+   },
+   "wrist_width": {
+    "n": 49,
+    "mae_mm": 2.44,
+    "bias_mm": -0.96,
+    "p90_abs_mm": 4.82,
+    "within_2mm_pct": 49.0,
+    "within_3mm_pct": 63.3,
+    "within_5mm_pct": 89.8
+   }
+  },
+  "fitted_1_answer": {
+   "hand_length": {
+    "n": 49,
+    "mae_mm": 2.76,
+    "bias_mm": 0.29,
+    "p90_abs_mm": 6.78,
+    "within_2mm_pct": 44.9,
+    "within_3mm_pct": 61.2,
+    "within_5mm_pct": 85.7
+   },
+   "hand_breadth": {
+    "n": 49,
+    "mae_mm": 3.3,
+    "bias_mm": -0.2,
+    "p90_abs_mm": 7.12,
+    "within_2mm_pct": 46.9,
+    "within_3mm_pct": 63.3,
+    "within_5mm_pct": 77.6
+   },
+   "wrist_width": {
+    "n": 49,
+    "mae_mm": 2.36,
+    "bias_mm": -1.26,
+    "p90_abs_mm": 4.67,
+    "within_2mm_pct": 51.0,
+    "within_3mm_pct": 67.3,
+    "within_5mm_pct": 91.8
+   }
+  },
+  "old_auto_rule": {
+   "hand_length": {
+    "n": 48,
+    "mae_mm": 21.14,
+    "bias_mm": -8.74,
+    "p90_abs_mm": 79.58,
+    "within_2mm_pct": 14.6,
+    "within_3mm_pct": 25.0,
+    "within_5mm_pct": 37.5
+   },
+   "hand_breadth": {
+    "n": 48,
+    "mae_mm": 20.62,
+    "bias_mm": -15.79,
+    "p90_abs_mm": 55.81,
+    "within_2mm_pct": 8.3,
+    "within_3mm_pct": 8.3,
+    "within_5mm_pct": 16.7
+   },
+   "wrist_width": {
+    "n": 48,
+    "mae_mm": 9.2,
+    "bias_mm": -2.02,
+    "p90_abs_mm": 31.94,
+    "within_2mm_pct": 41.7,
+    "within_3mm_pct": 54.2,
+    "within_5mm_pct": 66.7
+   }
+  },
+  "context_bham_photo_vs_tape": {
+   "hand_length": {
+    "n": 49,
+    "mae_mm": 10.97,
+    "bias_mm": 10.33,
+    "p90_abs_mm": 19.98,
+    "within_2mm_pct": 14.3,
+    "within_3mm_pct": 16.3,
+    "within_5mm_pct": 18.4
+   },
+   "hand_breadth": {
+    "n": 49,
+    "mae_mm": 6.02,
+    "bias_mm": 4.5,
+    "p90_abs_mm": 11.4,
+    "within_2mm_pct": 18.4,
+    "within_3mm_pct": 26.5,
+    "within_5mm_pct": 44.9
+   }
+  }
+ },
+ "men": {
+  "fitted_3_answers": {
+   "hand_length": {
+    "n": 50,
+    "mae_mm": 3.27,
+    "bias_mm": 0.43,
+    "p90_abs_mm": 5.18,
+    "within_2mm_pct": 42.0,
+    "within_3mm_pct": 62.0,
+    "within_5mm_pct": 88.0
+   },
+   "hand_breadth": {
+    "n": 50,
+    "mae_mm": 3.75,
+    "bias_mm": -1.31,
+    "p90_abs_mm": 7.57,
+    "within_2mm_pct": 40.0,
+    "within_3mm_pct": 48.0,
+    "within_5mm_pct": 76.0
+   },
+   "wrist_width": {
+    "n": 50,
+    "mae_mm": 2.73,
+    "bias_mm": -0.77,
+    "p90_abs_mm": 4.68,
+    "within_2mm_pct": 52.0,
+    "within_3mm_pct": 76.0,
+    "within_5mm_pct": 90.0
+   }
+  },
+  "fitted_1_answer": {
+   "hand_length": {
+    "n": 50,
+    "mae_mm": 3.33,
+    "bias_mm": 0.29,
+    "p90_abs_mm": 5.31,
+    "within_2mm_pct": 44.0,
+    "within_3mm_pct": 62.0,
+    "within_5mm_pct": 88.0
+   },
+   "hand_breadth": {
+    "n": 50,
+    "mae_mm": 4.41,
+    "bias_mm": -1.9,
+    "p90_abs_mm": 9.52,
+    "within_2mm_pct": 42.0,
+    "within_3mm_pct": 50.0,
+    "within_5mm_pct": 72.0
+   },
+   "wrist_width": {
+    "n": 50,
+    "mae_mm": 2.96,
+    "bias_mm": -0.75,
+    "p90_abs_mm": 4.76,
+    "within_2mm_pct": 46.0,
+    "within_3mm_pct": 72.0,
+    "within_5mm_pct": 90.0
+   }
+  },
+  "old_auto_rule": {
+   "hand_length": {
+    "n": 48,
+    "mae_mm": 27.28,
+    "bias_mm": -17.0,
+    "p90_abs_mm": 89.22,
+    "within_2mm_pct": 10.4,
+    "within_3mm_pct": 16.7,
+    "within_5mm_pct": 18.8
+   },
+   "hand_breadth": {
+    "n": 48,
+    "mae_mm": 29.7,
+    "bias_mm": -23.64,
+    "p90_abs_mm": 74.8,
+    "within_2mm_pct": 2.1,
+    "within_3mm_pct": 2.1,
+    "within_5mm_pct": 4.2
+   },
+   "wrist_width": {
+    "n": 48,
+    "mae_mm": 18.92,
+    "bias_mm": -1.75,
+    "p90_abs_mm": 49.29,
+    "within_2mm_pct": 22.9,
+    "within_3mm_pct": 31.2,
+    "within_5mm_pct": 35.4
+   }
+  },
+  "context_bham_photo_vs_tape": {
+   "hand_length": {
+    "n": 50,
+    "mae_mm": 12.59,
+    "bias_mm": 10.3,
+    "p90_abs_mm": 24.43,
+    "within_2mm_pct": 6.0,
+    "within_3mm_pct": 14.0,
+    "within_5mm_pct": 18.0
+   },
+   "hand_breadth": {
+    "n": 50,
+    "mae_mm": 6.55,
+    "bias_mm": 3.82,
+    "p90_abs_mm": 12.75,
+    "within_2mm_pct": 16.0,
+    "within_3mm_pct": 24.0,
+    "within_5mm_pct": 44.0
+   }
+  }
+ }
+}

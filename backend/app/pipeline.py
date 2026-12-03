@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import os
 import json
 import threading
 import time
@@ -17,17 +18,18 @@ from typing import Optional
 import numpy as np
 import trimesh
 
-from . import ai
+from . import ai, hand_measure
 from .design import FILAMENT_BY_ID, MOTIFS, _svg_polys, pattern_builder, preview_swatch
 from .gauntlet import GauntletParams, build_gauntlet
 from .hand import PALM_BASE, render_hand
-from .lidar import ScanError, build_limb, guess_orientation, load_scan, scan_views
+from . import crop
+from .lidar import ScanError, build_limb, build_limb_points, finalize_scan, guess_orientation, load_raw, scan_views, viz_mesh
 from .limb import LimbModel, polygon_perimeter, superellipse_contour
 from .photo import PhotoError, load_photo, overlay, rectify, refine_wrist, segment_arm, smooth_profile, width_profile
 from .printability import Part, check, on_bed, orient_gauntlet, pack, write_3mf
 from .sizing import compute_sizing
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "jobs"
+DATA_DIR = Path(os.environ.get("FITTED_DATA_DIR") or Path(__file__).resolve().parent.parent / "data") / "jobs"
 SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
 
 STEPS = {
@@ -150,7 +152,7 @@ class Job:
 
 
 JOBS: dict[str, Job] = {}
-EXECUTOR = ThreadPoolExecutor(max_workers=2)
+EXECUTOR = ThreadPoolExecutor(max_workers=8)
 AI_POOL = ThreadPoolExecutor(max_workers=4)  # Claude calls that can overlap within a job
 
 
@@ -243,6 +245,8 @@ def photo_measure(job: Job, inp: Inputs) -> tuple[LimbModel, dict, dict]:
     if "side" in profs and guess.get("top") is not None:
         guess["side"] = guess["top"]
 
+    # sound-hand landmarks (3 Claude answers) run alongside the photo check
+    sound_future = AI_POOL.submit(hand_measure.ask_landmarks, rects["sound"].image) if "sound" in rects and ai.available() else None
     check = {}
     with job.step("check"):
         ov = {k: overlay(rects[k], masks[k], profs[k], f"Photo {k}", guess.get(k)) for k in profs}
@@ -376,7 +380,18 @@ def photo_measure(job: Job, inp: Inputs) -> tuple[LimbModel, dict, dict]:
             Hs = rects["sound"].camera_height_mm
             breadth = breadth_app * (Hs - 14.0) / Hs
             length = L * (Hs - 3.0) / Hs
-            sound = {"hand_length": round(length, 1), "hand_breadth": round(breadth, 1)}
+            sound = {"hand_length": round(length, 1), "hand_breadth": round(breadth, 1), "method": "automatic outline rule"}
+            if sound_future is not None:
+                try:
+                    hm = hand_measure.measure(sound_future.result(timeout=120), masks["sound"])
+                    sound = {
+                        "hand_length": round(hm["hand_length"] * (Hs - 3.0) / Hs, 1),
+                        "hand_breadth": round(hm["hand_breadth"] * (Hs - 14.0) / Hs, 1),
+                        "wrist_width": round(hm["wrist_width"] * (Hs - 18.0) / Hs, 1),
+                        "method": "Claude landmarks (3 answers) on the outline",
+                    }
+                except Exception as e:  # noqa: BLE001
+                    warns.append(f"Claude couldn't place the other hand's landmarks ({str(e)[:60]}); used the automatic rule.")
         if inp.manual.get("sound_length"):
             sound["hand_length"] = float(inp.manual["sound_length"])
         if inp.manual.get("sound_breadth"):
@@ -421,18 +436,29 @@ def lidar_measure(job: Job, inp: Inputs) -> tuple[LimbModel, dict, dict]:
     with job.step("inputs"):
         if not inp.scan:
             raise InputError("Upload a scan file (OBJ, STL, PLY or GLB).")
+        points = None
         try:
-            mesh, notes = load_scan(*inp.scan)
+            raw, notes = load_raw(*inp.scan)
+            mesh, points = _auto_crop(job, raw, inp, notes)
+            if points is None:
+                mesh, more = finalize_scan(mesh)
+                notes += more
+            else:
+                mesh = viz_mesh(points, 2.5)
         except ScanError as e:
             raise InputError(str(e), retake=e.retake)
         views = scan_views(mesh)
         for i, data in enumerate(views.images):
             (job.dir / f"scan_view_{i + 1}.jpg").write_bytes(data)
-        job.note("inputs", f"{len(mesh.faces):,} triangles. " + " ".join(notes))
+        job.note("inputs", (f"{len(points):,} points. " if points is not None else f"{len(mesh.faces):,} triangles. ") + " ".join(notes))
     check = {}
     with job.step("check"):
         try:
-            check = ai.inspect_scan(views.images, {"affected_side": inp.recipient.get("side"), "age": inp.recipient.get("age")})
+            ctx = {"affected_side": inp.recipient.get("side"), "age": inp.recipient.get("age")}
+            if any("flat surface" in n for n in notes):
+                ctx["note"] = ("The table was removed automatically, so a gap along the side that rested on the table is expected "
+                               "and is filled in from the cross-section shape. Don't treat that gap as a problem.")
+            check = ai.inspect_scan(views.images, ctx)
             if not check.get("scan_ok", True):
                 warns += check.get("issues", [])
             job.note("check", ai_note=check.get("summary", ""))
@@ -442,7 +468,8 @@ def lidar_measure(job: Job, inp: Inputs) -> tuple[LimbModel, dict, dict]:
             job.note("check", detail=f"Claude unavailable ({e}); guessed the orientation. Check that the opening is on the palm side.", status="warn")
     with job.step("measure"):
         try:
-            limb = build_limb(mesh, views, orient["hand_end"], float(orient["wrist_tick_mm"]), int(orient["dorsal_view"]))
+            args = (views, orient["hand_end"], float(orient["wrist_tick_mm"]), int(orient["dorsal_view"]))
+            limb = build_limb_points(points, *args) if points is not None else build_limb(mesh, *args)
         except ScanError as e:
             raise InputError(str(e), retake=e.retake)
         # snap the wrist to the narrowest section near the estimate
@@ -481,6 +508,44 @@ def lidar_measure(job: Job, inp: Inputs) -> tuple[LimbModel, dict, dict]:
         meas["uncertainty_mm"] = limb.uncertainty_mm
         job.note("measure", f"Wrist {meas['wrist_width']:.1f} x {meas['wrist_depth']:.1f} mm; {meas['forearm_length_measured']:.0f} mm of forearm in the scan")
     return limb, meas, {"check": check, "warnings": warns}
+
+
+def _auto_crop(job: Job, raw, inp: Inputs, notes: list[str]):
+    """Raw scans: drop the table, pick the arm (Claude confirms), cut at the elbow.
+    Returns (mesh, points); points is None for mesh scans."""
+    is_points = isinstance(raw, np.ndarray)
+    prep = crop.prepare_points(raw) if is_points else crop.prepare(raw)
+    if not prep.candidates:
+        raise ScanError("Couldn't find an arm in the scan.", "Scan just the arm, hand to elbow, resting on a table.")
+    if not crop.needs_crop(raw, prep):
+        c = prep.candidates[0]
+        return c.mesh, c.points
+    notes += prep.notes
+    chosen = 0
+    ov = crop.overview(prep, chosen)
+    info = [{"number": i + 1, "length_mm": round(c.length), "width_mm": round(c.width)} for i, c in enumerate(prep.candidates)]
+    ctx = {"affected_side": inp.recipient.get("side"), "age": inp.recipient.get("age")}
+    try:
+        pick = ai.pick_arm(ov.image, info, ctx)
+        k = int(pick.get("arm_number", 1)) - 1
+        if not pick.get("is_arm", True):
+            notes.append("Claude isn't sure this is an arm; check the crop before printing.")
+        if 0 <= k < len(prep.candidates) and k != chosen:
+            chosen = k
+            ov = crop.overview(prep, chosen)
+            pick = ai.pick_arm(ov.image, info, ctx)
+        c = prep.candidates[chosen]
+        he, cut_at = pick.get("hand_end", "top"), float(pick.get("elbow_tick_mm", -1))
+        arm = c.points if is_points else c.mesh
+        arm = crop.apply_cut_points(arm, ov, he, cut_at) if is_points else crop.apply_cut(arm, ov, he, cut_at)
+        cut = float(pick.get("elbow_tick_mm", -1))
+        notes.append(f"Claude picked object {chosen + 1} as the arm" + (f" and cut it at the elbow ({cut:.0f} mm)." if cut >= 0 else "."))
+        job.note("inputs", ai_note=pick.get("notes", ""))
+    except ai.AIError as e:
+        arm = prep.candidates[0].points if is_points else prep.candidates[0].mesh
+        notes.append(f"Auto-picked the most arm-like object (Claude unavailable: {e}).")
+    (job.dir / "scan_crop.jpg").write_bytes(ov.image)
+    return (None, arm) if is_points else (arm, None)
 
 
 # ---------------------------------------------------------------- main run
@@ -670,6 +735,44 @@ def _run(job: Job, inp: Inputs):
         bad = [r for r in report if r["status"] == "fail"]
         job.note("print", f"{len(plates)} build plate(s); about {total_g:.0f} g of filament and {total_min / 60:.1f} h of printing (rough estimate)", status="warn" if bad else None)
 
+    overlays = [{"key": k, "url": job.url(f"overlay_{k}.jpg")} for k in ("top", "side", "sound") if (job.dir / f"overlay_{k}.jpg").exists()]
+    if (job.dir / "scan_crop.jpg").exists():
+        overlays.append({"key": "scan crop", "url": job.url("scan_crop.jpg")})
+    overlays += [{"key": f"scan view {i}", "url": job.url(f"scan_view_{i}.jpg")} for i in (1, 2) if (job.dir / f"scan_view_{i}.jpg").exists()]
+    with job.lock:
+        job.result = {
+            "mode": inp.mode,
+            "recipient": {k: rec.get(k) for k in ("name", "age", "sex", "side", "goals", "language")},
+            "measurements": meas,
+            "sizing": sizing,
+            "plan": plan,
+            "check": limb_chk,
+            "design": {**spec, "swatch": job.url("design_swatch.png")},
+            "gauntlet": {k: v for k, v in g.info.items() if k != "warnings"},
+            "printability": report,
+            "plates": manifest,
+            "files": [{**f, "url": job.url(f["name"])} for f in files],
+            "viewer": {
+                "arm": job.url("view_arm.stl"),
+                "gauntlet": job.url("view_gauntlet.stl"),
+                "fit_ring": job.url("view_fit_ring.stl"),
+                "hand": [
+                    {"url": job.url(f"view_{n}.stl"), "color": FILAMENT_BY_ID[spec[c]]["hex"]}
+                    for n, c in (("palm", "palm_color"), ("tips", "fingers_color"), ("phalanges", "accent_color"))
+                    if (job.dir / f"view_{n}.stl").exists()
+                ],
+            },
+            "overlays": overlays,
+            "packet": {"pending": True},
+            "packet_ready": False,
+            "warnings": warnings,
+            "base": PALM_BASE,
+        }
+
+        # show results now; the build guide fills in when Claude finishes writing it
+        job.result["seconds"] = round(time.time() - job.created, 1)
+        job.status = "done"
+
     # -------- packet
     with job.step("packet"):
         summary = {
@@ -703,37 +806,10 @@ def _run(job: Job, inp: Inputs):
                 z.write(job.dir / f["name"], f["name"])
             z.writestr("CREDITS.txt", CREDITS)
         files.insert(0, {"name": "fitted_package.zip", "label": "Everything (ZIP)", "kind": "zip"})
-
-    overlays = [{"key": k, "url": job.url(f"overlay_{k}.jpg")} for k in ("top", "side", "sound") if (job.dir / f"overlay_{k}.jpg").exists()]
-    overlays += [{"key": f"scan view {i}", "url": job.url(f"scan_view_{i}.jpg")} for i in (1, 2) if (job.dir / f"scan_view_{i}.jpg").exists()]
     with job.lock:
-        job.result = {
-            "mode": inp.mode,
-            "recipient": {k: rec.get(k) for k in ("name", "age", "sex", "side", "goals", "language")},
-            "measurements": meas,
-            "sizing": sizing,
-            "plan": plan,
-            "check": limb_chk,
-            "design": {**spec, "swatch": job.url("design_swatch.png")},
-            "gauntlet": {k: v for k, v in g.info.items() if k != "warnings"},
-            "printability": report,
-            "plates": manifest,
-            "files": [{**f, "url": job.url(f["name"])} for f in files],
-            "viewer": {
-                "arm": job.url("view_arm.stl"),
-                "gauntlet": job.url("view_gauntlet.stl"),
-                "fit_ring": job.url("view_fit_ring.stl"),
-                "hand": [
-                    {"url": job.url(f"view_{n}.stl"), "color": FILAMENT_BY_ID[spec[c]]["hex"]}
-                    for n, c in (("palm", "palm_color"), ("tips", "fingers_color"), ("phalanges", "accent_color"))
-                    if (job.dir / f"view_{n}.stl").exists()
-                ],
-            },
-            "overlays": overlays,
-            "packet": packet,
-            "warnings": warnings,
-            "base": PALM_BASE,
-        }
+        job.result["packet"] = packet
+        job.result["packet_ready"] = True
+        job.result["files"] = [{**f, "url": job.url(f["name"])} for f in files]
 
 
 CREDITS = """Hand parts: Paraglider (flexible_flyer) by Marcus Mendenhall, derived from the e-NABLE Phoenix Reborn Hand
@@ -779,5 +855,5 @@ def sample_inputs(sample: str) -> dict:
         raise InputError("Unknown sample.")
     return {
         "photos": {k: (d / f).read_bytes() for k, f in (("top", "A_top.jpg"), ("side", "B_side.jpg"), ("sound", "C_sound.jpg")) if (d / f).exists()},
-        "scan": ((d / "scan.ply").read_bytes(), "scan.ply") if (d / "scan.ply").exists() else None,
+        "scan": next((((d / n).read_bytes(), n) for n in ("scan_raw.ply", "scan.ply") if (d / n).exists()), None),
     }

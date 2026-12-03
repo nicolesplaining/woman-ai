@@ -12,3 +12,5 @@ pydantic==2.14.3
 svgelements==1.9.6
 fast-simplification==0.2.0
 networkx==3.7
+segno==1.6.6
+scikit-image==0.26.0

@@ -80,7 +80,9 @@ SYSTEM_BASE = (
     "You are the fitting assistant inside Fitted, a tool that helps e-NABLE volunteers turn photos or a scan of a "
     "recipient's arm into a 3D-printable wrist-powered hand (the open-source Paraglider design) with a custom-fit gauntlet. "
     "e-NABLE devices are free, volunteer-made assistive devices, not medical devices; a volunteer reviews everything before "
-    "printing. Be concrete and kind, and say plainly when something looks wrong."
+    "printing. Be concrete and kind, and say plainly when something looks wrong. Everything you write appears in the "
+    "volunteer's app: write to the volunteer, refer to the recipient in the third person by name, and never address the "
+    "child directly. Keep summaries and notes short: two or three sentences."
 )
 
 # ---------------------------------------------------------------- photo check
@@ -136,7 +138,8 @@ def inspect_photos(photos: list[tuple[str, str, bytes]], context: dict) -> dict:
                 "- knuckle_tick_mm: for the sound-hand photo only, the ruler value at the knuckle line (base of the fingers); else -1.\n"
                 "- issues and retake_instructions: short, specific, written for a parent or teen at home. Empty if fine.\n"
                 "Also classify the visible limb difference on the affected side and whether a wrist-powered hand looks suitable "
-                "(needs a working wrist and some palm). Teammates testing the app may have no limb difference; say none_visible."
+                "(needs a working wrist and some palm). Teammates testing the app may have no limb difference; say none_visible.\n"
+                "summary: at most three sentences for the volunteer."
             ),
         }
     )
@@ -203,7 +206,7 @@ def plan_device(measurements: dict, sizing: dict, recipient: dict, limb_check: d
         "refer_to_volunteer and explain. The palm and finger scales are fixed by the code above; don't change them, but explain "
         "them in plain words (width and length are scaled separately so the device matches this person's proportions). Pick "
         "the padding gap and gauntlet length within the allowed ranges: more gap for photo input or growing children, less for "
-        "LiDAR scans of adults. List concrete warnings and the checks a volunteer should do before printing."
+        "LiDAR scans of adults. sizing_explanation: at most three sentences. List concrete warnings and the checks a volunteer should do before printing."
     )
     return _call(SYSTEM_BASE, [{"type": "text", "text": text}], PLAN_SCHEMA, effort="low")
 
@@ -254,7 +257,7 @@ def design_spec(request_text: str, ref_images: list[tuple[bytes, str]], recipien
                 "For characters, brands or logos (e.g. a superhero), don't copy logos or trademarked marks: translate the request "
                 "into an inspired-by palette and generic motifs, and explain that in ip_note (empty if not relevant). Reference "
                 "images are only for colors and motifs; don't describe any person in them.\n"
-                "summary: one or two friendly sentences describing the look, written to the recipient."
+                "summary: one or two sentences for the volunteer describing the look, in the third person (e.g. 'Zoe asked for...'). Don't address the child."
             ),
         }
     )
@@ -275,8 +278,38 @@ def build_packet(job_summary: dict, language: str) -> dict:
         "## Print settings, ## Hardware, ## Assembly notes (short; point to the Paraglider/Phoenix Reborn instructions for "
         "the hand itself and explain what is different about the custom gauntlet: it is already formed, so no heat-forming), "
         "## Fit checks before delivery, ## Warnings. Use the numbers given; don't invent measurements.\n"
-        f"recipient_summary: 3-5 warm, plain sentences for the recipient and their family in {language}, explaining what "
+        f"recipient_summary: 3-5 warm, plain sentences in {language} that the volunteer can share with the child's parent or guardian, written to the parent (not to the child), explaining what "
         "was made and what happens next (a volunteer checks the fit with a small test ring first). recipient_language: the "
         "language used."
     )
     return _call(SYSTEM_BASE, [{"type": "text", "text": text}], PACKET_SCHEMA, effort="low", max_tokens=12000)
+
+
+CROP_SCHEMA = _obj(
+    {
+        "arm_number": {"type": "integer"},
+        "hand_end": {"type": "string", "enum": ["top", "bottom"]},
+        "elbow_tick_mm": NUM,
+        "is_arm": BOOL,
+        "notes": STR,
+    }
+)
+
+
+def pick_arm(image: bytes, candidates: list[dict], context: dict) -> dict:
+    content = [
+        _img(image),
+        {
+            "type": "text",
+            "text": (
+                "This is a raw 3D scan seen from above, after we removed the table. Each separate object is numbered; the "
+                "highlighted one (skin-colored, with a blue millimeter ruler, 0 at the top of the image) is our best guess for the arm.\n"
+                f"Objects: {json.dumps(candidates)}\nContext: {json.dumps(context)}\n"
+                "Which number is the arm (hand plus forearm)? If the highlighted object is the arm: which end is the hand "
+                "(top or bottom of the image), and at what ruler value is the elbow, so we can cut off the upper arm or body? "
+                "Use -1 if the scan already stops at or before the elbow. Set is_arm false if none of the objects is an arm. "
+                "If the arm isn't the highlighted object, give its number; the ruler values then don't matter."
+            ),
+        },
+    ]
+    return _call(SYSTEM_BASE, content, CROP_SCHEMA, effort="low")

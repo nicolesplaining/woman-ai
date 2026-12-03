@@ -182,9 +182,10 @@ def valid_mask(shape: tuple[int, int]) -> np.ndarray:
 
 # ---------------------------------------------------------------- segmentation
 
-def segment_arm(rect: Rectified) -> np.ndarray:
+def segment_arm(rect: Rectified, valid: Optional[np.ndarray] = None) -> np.ndarray:
+    """valid: where measurement is trusted (defaults to the printed sheet's paper area)."""
     img = rect.image
-    valid = valid_mask(img.shape[:2])
+    valid = valid_mask(img.shape[:2]) if valid is None else valid
     lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32)
     L, a, b = lab[..., 0], lab[..., 1] - 128, lab[..., 2] - 128
     Lv = np.where(valid, L, 0).astype(np.float32)
@@ -253,7 +254,7 @@ class Profile:
         return float(np.interp(s_query, self.s, self.width))
 
 
-def width_profile(mask: np.ndarray, hand_end: str = "top", step: float = 1.0) -> Profile:
+def width_profile(mask: np.ndarray, hand_end: str = "top", step: float = 1.0, valid: Optional[np.ndarray] = None) -> Profile:
     ys, xs = np.nonzero(mask)
     pts = np.stack([xs, ys], axis=1) / PPM - MARGIN  # mm
     c = pts.mean(axis=0)
@@ -269,7 +270,7 @@ def width_profile(mask: np.ndarray, hand_end: str = "top", step: float = 1.0) ->
     length = float(proj.max() - proj.min())
     s = np.arange(0, length, step)
     t = np.arange(-110, 110, 0.25)
-    vm = valid_mask(mask.shape)
+    vm = valid_mask(mask.shape) if valid is None else valid
     h, w = mask.shape
     widths = np.zeros_like(s)
     centers = np.zeros_like(s)

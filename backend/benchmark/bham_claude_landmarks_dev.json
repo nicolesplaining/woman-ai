@@ -1,0 +1,4922 @@
+[
+ {
+  "id": "P630",
+  "secs": 11.098290920257568,
+  "_claude": {
+   "middle_fingertip": [
+    239.4,
+    104.9
+   ],
+   "wrist_crease_end_a": [
+    60.3,
+    122.1
+   ],
+   "wrist_crease_end_b": [
+    66.8,
+    180.8
+   ],
+   "knuckle_edge_index_side": [
+    128.7,
+    85.3
+   ],
+   "knuckle_edge_little_side": [
+    140,
+    171
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    244.12231930103258,
+    104.64654487688642
+   ],
+   "wrist_crease_end_a": [
+    61.99364575059571,
+    124.50357426528991
+   ],
+   "wrist_crease_end_b": [
+    71.84273232724384,
+    184.7100873709293
+   ],
+   "knuckle_edge_index_side": [
+    118.7053216838761,
+    93.28832406671962
+   ],
+   "knuckle_edge_little_side": [
+    155.48054011119936,
+    174.46386020651312
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 184.11228626379236,
+   "hand_breadth": 89.1172506193961,
+   "wrist_width": 61.00679246390387
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.729116099266042,
+   "wrist_crease_end_a": 2.9403409967680436,
+   "wrist_crease_end_b": 6.381060458303995,
+   "knuckle_edge_index_side": 12.794800351616637,
+   "knuckle_edge_little_side": 15.863336649794627
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.475650290286299,
+   "wrist_crease_end_a": 0.6004184890468932,
+   "wrist_crease_end_b": 5.189759081831351,
+   "knuckle_edge_index_side": 12.886981777069582,
+   "knuckle_edge_little_side": 12.409135246113719
+  },
+  "landmarks": {
+   "hand_length": -2.2053732560674177,
+   "hand_breadth": -2.6754783099391375,
+   "wrist_width": -1.9480081892508565
+  },
+  "snapped": {
+   "hand_length": 1.6284230896262386,
+   "hand_breadth": 2.953374446365231,
+   "wrist_width": -0.4666313218065312
+  },
+  "direct": {
+   "hand_length": -2.112286263792356,
+   "hand_breadth": -3.1172506193961027,
+   "wrist_width": -2.006792463903871
+  }
+ },
+ {
+  "id": "P072",
+  "secs": 11.064937829971313,
+  "_claude": {
+   "middle_fingertip": [
+    227.7,
+    84.0
+   ],
+   "wrist_crease_end_a": [
+    49.0,
+    81.7
+   ],
+   "wrist_crease_end_b": [
+    57.3,
+    141.7
+   ],
+   "knuckle_edge_index_side": [
+    129.0,
+    56.7
+   ],
+   "knuckle_edge_little_side": [
+    140.7,
+    131.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    230.29146426092987,
+    84.69812630117973
+   ],
+   "wrist_crease_end_a": [
+    53.331020124913245,
+    84.00416377515613
+   ],
+   "wrist_crease_end_b": [
+    69.29215822345593,
+    145.07286606523246
+   ],
+   "knuckle_edge_index_side": [
+    113.56696738376127,
+    61.17279666897988
+   ],
+   "knuckle_edge_little_side": [
+    143.75433726578765,
+    136.2595419847328
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 171.59442583390012,
+   "hand_breadth": 80.92772468386231,
+   "wrist_width": 63.12007865009933
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.6838530787052686,
+   "wrist_crease_end_a": 4.905803300698599,
+   "wrist_crease_end_b": 12.457450957174123,
+   "knuckle_edge_index_side": 16.06811767992524,
+   "knuckle_edge_little_side": 5.48802325466288
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.4072200115309474,
+   "wrist_crease_end_a": 3.347244787972284,
+   "wrist_crease_end_b": 11.965721486981504,
+   "knuckle_edge_index_side": 15.903457939695464,
+   "knuckle_edge_little_side": 3.0885522323257715
+  },
+  "landmarks": {
+   "hand_length": 5.139816745176773,
+   "hand_breadth": -5.020610392776277,
+   "wrist_width": -2.5487157795150353
+  },
+  "snapped": {
+   "hand_length": 6.605290464664392,
+   "hand_breadth": -1.0709083742252687,
+   "wrist_width": -2.3427071300270867
+  },
+  "direct": {
+   "hand_length": 5.405574166099882,
+   "hand_breadth": -4.9277246838623086,
+   "wrist_width": -2.1200786500993303
+  }
+ },
+ {
+  "id": "P277",
+  "secs": 10.733283042907715,
+  "_claude": {
+   "middle_fingertip": [
+    305,
+    167
+   ],
+   "wrist_crease_end_a": [
+    125.5,
+    151.0
+   ],
+   "wrist_crease_end_b": [
+    126,
+    205
+   ],
+   "knuckle_edge_index_side": [
+    202.5,
+    132.0
+   ],
+   "knuckle_edge_little_side": [
+    215.5,
+    195.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    308.5403726708074,
+    168.2712215320911
+   ],
+   "wrist_crease_end_a": [
+    126.65631469979296,
+    152.9503105590062
+   ],
+   "wrist_crease_end_b": [
+    132.86749482401655,
+    207.50517598343683
+   ],
+   "knuckle_edge_index_side": [
+    186.9047619047619,
+    132.34989648033124
+   ],
+   "knuckle_edge_little_side": [
+    209.78260869565216,
+    205.12422360248445
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 179.17784182189726,
+   "hand_breadth": 76.28563797904303,
+   "wrist_width": 54.90730461435243
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.76168085194,
+   "wrist_crease_end_a": 2.267327713747694,
+   "wrist_crease_end_b": 7.310156760691438,
+   "knuckle_edge_index_side": 15.59916275939558,
+   "knuckle_edge_little_side": 11.627057533191083
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.6157486468208413,
+   "wrist_crease_end_a": 0.3267812779618898,
+   "wrist_crease_end_b": 6.9667568031685745,
+   "knuckle_edge_index_side": 15.52011852184578,
+   "knuckle_edge_little_side": 11.627057533191083
+  },
+  "landmarks": {
+   "hand_length": 0.4093584458278201,
+   "hand_breadth": -11.958349834741469,
+   "wrist_width": -0.9049898491499988
+  },
+  "snapped": {
+   "hand_length": 2.2492938429628566,
+   "hand_breadth": -10.618759806794799,
+   "wrist_width": -1.5729296245247468
+  },
+  "direct": {
+   "hand_length": 0.3221581781027396,
+   "hand_breadth": -11.285637979043031,
+   "wrist_width": -0.9073046143524266
+  }
+ },
+ {
+  "id": "P197",
+  "secs": 11.793359756469727,
+  "_claude": {
+   "middle_fingertip": [
+    232.7,
+    121.7
+   ],
+   "wrist_crease_end_a": [
+    51.7,
+    99.3
+   ],
+   "wrist_crease_end_b": [
+    56.7,
+    160.0
+   ],
+   "knuckle_edge_index_side": [
+    120,
+    80
+   ],
+   "knuckle_edge_little_side": [
+    151.7,
+    156.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    232.32727272727274,
+    118.87272727272727
+   ],
+   "wrist_crease_end_a": [
+    44.76363636363636,
+    102.8
+   ],
+   "wrist_crease_end_b": [
+    59.309090909090905,
+    160.03636363636363
+   ],
+   "knuckle_edge_index_side": [
+    109.85454545454546,
+    79.45454545454545
+   ],
+   "knuckle_edge_little_side": [
+    139.0909090909091,
+    156.18181818181816
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 180.7268666540161,
+   "hand_breadth": 82.10870440363173,
+   "wrist_width": 59.0556650140182
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.8517357335866276,
+   "wrist_crease_end_a": 7.769371949898388,
+   "wrist_crease_end_b": 2.6093443019177016,
+   "knuckle_edge_index_side": 10.160106721636403,
+   "knuckle_edge_little_side": 12.61973398889267
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.8144778526582446,
+   "wrist_crease_end_a": 7.761788628794914,
+   "wrist_crease_end_b": 2.642674439086455,
+   "knuckle_edge_index_side": 10.207221196517551,
+   "knuckle_edge_little_side": 12.710884109270358
+  },
+  "landmarks": {
+   "hand_length": -2.0499165457270863,
+   "hand_breadth": 0.8839458733656755,
+   "wrist_width": 1.8499176529262158
+  },
+  "snapped": {
+   "hand_length": -1.895785587117814,
+   "hand_breadth": 0.22462892970160908,
+   "wrist_width": 2.5091156825961676
+  },
+  "direct": {
+   "hand_length": -2.0268666540161178,
+   "hand_breadth": 0.8912955963682663,
+   "wrist_width": 1.8443349859817957
+  }
+ },
+ {
+  "id": "P695",
+  "secs": 9.161764860153198,
+  "_claude": {
+   "middle_fingertip": [
+    101.5,
+    211.0
+   ],
+   "wrist_crease_end_a": [
+    249,
+    103
+   ],
+   "wrist_crease_end_b": [
+    223.5,
+    48.5
+   ],
+   "knuckle_edge_index_side": [
+    209,
+    164
+   ],
+   "knuckle_edge_little_side": [
+    137,
+    111
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    106.43687707641196,
+    219.22757475083054
+   ],
+   "wrist_crease_end_a": [
+    261.0880398671096,
+    113.82890365448505
+   ],
+   "wrist_crease_end_b": [
+    221.88538205980066,
+    54.111295681063126
+   ],
+   "knuckle_edge_index_side": [
+    227.53322259136212,
+    159.59302325581396
+   ],
+   "knuckle_edge_little_side": [
+    156.76910299003322,
+    105.1079734219269
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 191.13618756991465,
+   "hand_breadth": 89.30946914158844,
+   "wrist_width": 71.43557293970747
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 9.59508944971886,
+   "wrist_crease_end_a": 16.229167020736185,
+   "wrist_crease_end_b": 5.838975108110262,
+   "knuckle_edge_index_side": 19.049981198016226,
+   "knuckle_edge_little_side": 20.628461169637937
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 9.347666258039714,
+   "wrist_crease_end_a": 16.229167020736185,
+   "wrist_crease_end_b": 1.6437117463260276,
+   "knuckle_edge_index_side": 19.049981198016226,
+   "knuckle_edge_little_side": 21.584399643620074
+  },
+  "landmarks": {
+   "hand_length": -0.21702928557692758,
+   "hand_breadth": 0.09411020510215451,
+   "wrist_width": -11.264982116615165
+  },
+  "snapped": {
+   "hand_length": -2.3363229277786104,
+   "hand_breadth": -4.0692856077123025,
+   "wrist_width": -15.52890468308933
+  },
+  "direct": {
+   "hand_length": -1.1361875699146537,
+   "hand_breadth": -0.30946914158843697,
+   "wrist_width": -11.43557293970747
+  }
+ },
+ {
+  "id": "P136",
+  "secs": 11.096504926681519,
+  "_claude": {
+   "middle_fingertip": [
+    286.7,
+    150.0
+   ],
+   "wrist_crease_end_a": [
+    115,
+    112
+   ],
+   "wrist_crease_end_b": [
+    117,
+    175
+   ],
+   "knuckle_edge_index_side": [
+    187,
+    109
+   ],
+   "knuckle_edge_little_side": [
+    190,
+    190
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    286.6883116883117,
+    148.56215213358072
+   ],
+   "wrist_crease_end_a": [
+    120.9183673469388,
+    112.38404452690168
+   ],
+   "wrist_crease_end_b": [
+    112.47680890538034,
+    174.44341372912803
+   ],
+   "knuckle_edge_index_side": [
+    179.1743970315399,
+    106.44712430426716
+   ],
+   "knuckle_edge_little_side": [
+    192.6252319109462,
+    188.07977736549165
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 170.0686695327163,
+   "hand_breadth": 82.73339715476028,
+   "wrist_width": 62.63086471301899
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.4378953729658444,
+   "wrist_crease_end_a": 5.9308146364521015,
+   "wrist_crease_end_b": 4.5573068752685275,
+   "knuckle_edge_index_side": 8.231478368910095,
+   "knuckle_edge_little_side": 3.2525524672675896
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.4380107767080457,
+   "wrist_crease_end_a": 6.010912249035179,
+   "wrist_crease_end_b": 3.729507103948749,
+   "knuckle_edge_index_side": 7.845108881010092,
+   "knuckle_edge_little_side": 2.690033761513782
+  },
+  "landmarks": {
+   "hand_length": 0.755040765356739,
+   "hand_breadth": -1.6778606381225103,
+   "wrist_width": 0.40087332425871125
+  },
+  "snapped": {
+   "hand_length": 1.221370393070913,
+   "hand_breadth": -1.0116470239386643,
+   "wrist_width": 1.7102401716329254
+  },
+  "direct": {
+   "hand_length": 0.9313304672836864,
+   "hand_breadth": -1.7333971547602829,
+   "wrist_width": 0.36913528698101317
+  }
+ },
+ {
+  "id": "P289",
+  "secs": 12.661510229110718,
+  "_claude": {
+   "middle_fingertip": [
+    244.3,
+    109.7
+   ],
+   "wrist_crease_end_a": [
+    31.7,
+    79.7
+   ],
+   "wrist_crease_end_b": [
+    29.0,
+    152.3
+   ],
+   "knuckle_edge_index_side": [
+    134,
+    63
+   ],
+   "knuckle_edge_little_side": [
+    152.3,
+    158.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    248.31504702194357,
+    110.93260188087775
+   ],
+   "wrist_crease_end_a": [
+    37.891849529780565,
+    86.1677115987461
+   ],
+   "wrist_crease_end_b": [
+    34.83542319749216,
+    155.36833855799372
+   ],
+   "knuckle_edge_index_side": [
+    110.46238244514107,
+    65.94827586206897
+   ],
+   "knuckle_edge_little_side": [
+    134.5219435736677,
+    160.93260188087774
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 212.17949012456447,
+   "hand_breadth": 97.9841041748337,
+   "wrist_width": 69.26809159690814
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.199989283934093,
+   "wrist_crease_end_a": 8.953786569044325,
+   "wrist_crease_end_b": 6.592940573090324,
+   "knuckle_edge_index_side": 23.721546549870258,
+   "knuckle_edge_little_side": 18.018308580152116
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.4102924493111577,
+   "wrist_crease_end_a": 8.179591926722539,
+   "wrist_crease_end_b": 5.847036615853756,
+   "knuckle_edge_index_side": 23.64794241957104,
+   "knuckle_edge_little_side": 17.883044065759247
+  },
+  "landmarks": {
+   "hand_length": 1.8632450943632648,
+   "hand_breadth": -1.2375796894548898,
+   "wrist_width": 3.3820976664379145
+  },
+  "snapped": {
+   "hand_length": 5.598493151982581,
+   "hand_breadth": -0.5765981898110368,
+   "wrist_width": 3.417685706648456
+  },
+  "direct": {
+   "hand_length": 1.8205098754355333,
+   "hand_breadth": -1.9841041748337034,
+   "wrist_width": 3.7319084030918646
+  }
+ },
+ {
+  "id": "P107",
+  "secs": 12.497752904891968,
+  "_claude": {
+   "middle_fingertip": [
+    225.0,
+    115.5
+   ],
+   "wrist_crease_end_a": [
+    15,
+    63
+   ],
+   "wrist_crease_end_b": [
+    15,
+    141
+   ],
+   "knuckle_edge_index_side": [
+    107,
+    47
+   ],
+   "knuckle_edge_little_side": [
+    131,
+    145
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    227.78597785977857,
+    121.5129151291513
+   ],
+   "wrist_crease_end_a": [
+    13.468634686346862,
+    69.2619926199262
+   ],
+   "wrist_crease_end_b": [
+    16.273062730627306,
+    143.72693726937268
+   ],
+   "knuckle_edge_index_side": [
+    89.11439114391145,
+    48.228782287822874
+   ],
+   "knuckle_edge_little_side": [
+    119.52029520295203,
+    147.63837638376384
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 213.44415210414058,
+   "hand_breadth": 103.95569440856679,
+   "wrist_width": 74.51773479045558
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 6.626976760601543,
+   "wrist_crease_end_a": 6.446520867558735,
+   "wrist_crease_end_b": 3.009464335592964,
+   "knuckle_edge_index_side": 17.927769243937195,
+   "knuckle_edge_little_side": 11.778991984451345
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.959420137671642,
+   "wrist_crease_end_a": 6.616045906747598,
+   "wrist_crease_end_b": 3.009464335592964,
+   "knuckle_edge_index_side": 17.885914432147732,
+   "knuckle_edge_little_side": 11.483756941436116
+  },
+  "landmarks": {
+   "hand_length": -3.010670927784048,
+   "hand_breadth": -3.0597083635312714,
+   "wrist_width": 3.4822652095444226
+  },
+  "snapped": {
+   "hand_length": -0.8795867494125389,
+   "hand_breadth": -2.0881333304689207,
+   "wrist_width": 3.5683999867533913
+  },
+  "direct": {
+   "hand_length": -3.444152104140585,
+   "hand_breadth": -3.955694408566785,
+   "wrist_width": 3.4822652095444226
+  }
+ },
+ {
+  "id": "P100",
+  "secs": 8.84945821762085,
+  "_claude": {
+   "middle_fingertip": [
+    231,
+    106
+   ],
+   "wrist_crease_end_a": [
+    57,
+    84
+   ],
+   "wrist_crease_end_b": [
+    58,
+    143
+   ],
+   "knuckle_edge_index_side": [
+    133,
+    67
+   ],
+   "knuckle_edge_little_side": [
+    150,
+    145
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    231.30909090909088,
+    104.90909090909089
+   ],
+   "wrist_crease_end_a": [
+    61.78181818181818,
+    84.18181818181817
+   ],
+   "wrist_crease_end_b": [
+    56.1090909090909,
+    142.0
+   ],
+   "knuckle_edge_index_side": [
+    115.38181818181818,
+    69.41818181818182
+   ],
+   "knuckle_edge_little_side": [
+    134.72727272727272,
+    144.25454545454545
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 172.55771582069633,
+   "hand_breadth": 77.29636429926246,
+   "wrist_width": 58.095800050185
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.1338517692850176,
+   "wrist_crease_end_a": 4.785273552808303,
+   "wrist_crease_end_b": 2.139050534719241,
+   "knuckle_edge_index_side": 17.783361152613917,
+   "knuckle_edge_little_side": 15.2909090909091
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.091178417932323,
+   "wrist_crease_end_a": 4.851309783096752,
+   "wrist_crease_end_b": 1.85095711473489,
+   "knuckle_edge_index_side": 17.284121706850684,
+   "knuckle_edge_little_side": 15.300484636748465
+  },
+  "landmarks": {
+   "hand_length": 1.1043122683479396,
+   "hand_breadth": 2.534707345805657,
+   "wrist_width": 0.912673917542719
+  },
+  "snapped": {
+   "hand_length": 1.6260951377277024,
+   "hand_breadth": 3.403353447731206,
+   "wrist_width": -0.09196875910178193
+  },
+  "direct": {
+   "hand_length": 1.4422841793036696,
+   "hand_breadth": 2.703635700737536,
+   "wrist_width": 0.904199949815002
+  }
+ },
+ {
+  "id": "P431",
+  "secs": 8.862937927246094,
+  "_claude": {
+   "middle_fingertip": [
+    275.0,
+    160.5
+   ],
+   "wrist_crease_end_a": [
+    75,
+    113
+   ],
+   "wrist_crease_end_b": [
+    69,
+    176
+   ],
+   "knuckle_edge_index_side": [
+    173,
+    106
+   ],
+   "knuckle_edge_little_side": [
+    185,
+    196
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    275.7142857142857,
+    160.1382488479263
+   ],
+   "wrist_crease_end_a": [
+    79.76958525345623,
+    113.41013824884794
+   ],
+   "wrist_crease_end_b": [
+    72.3963133640553,
+    179.12442396313364
+   ],
+   "knuckle_edge_index_side": [
+    148.2488479262673,
+    104.74654377880186
+   ],
+   "knuckle_edge_little_side": [
+    162.90322580645162,
+    194.8847926267281
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 200.1126538256781,
+   "hand_breadth": 91.3217098855793,
+   "wrist_width": 66.12663975504731
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 0.8006672078081628,
+   "wrist_crease_end_a": 4.787186738905761,
+   "wrist_crease_end_b": 4.614863981556157,
+   "knuckle_edge_index_side": 24.782870727086937,
+   "knuckle_edge_little_side": 22.12489812962007
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.2008121762809168,
+   "wrist_crease_end_a": 4.787186738905761,
+   "wrist_crease_end_b": 4.00601068920155,
+   "knuckle_edge_index_side": 24.084617864442443,
+   "knuckle_edge_little_side": 22.09785077094871
+  },
+  "landmarks": {
+   "hand_length": 3.5169118076061068,
+   "hand_breadth": -0.5252341830499603,
+   "wrist_width": -2.841570425860347
+  },
+  "snapped": {
+   "hand_length": 4.130393111597641,
+   "hand_breadth": -0.43472267374329476,
+   "wrist_width": -1.846005035094521
+  },
+  "direct": {
+   "hand_length": 3.887346174321891,
+   "hand_breadth": -0.3217098855792955,
+   "wrist_width": -3.1266397550473073
+  }
+ },
+ {
+  "id": "P048",
+  "secs": 8.751569986343384,
+  "_claude": {
+   "middle_fingertip": [
+    235.7,
+    117.3
+   ],
+   "wrist_crease_end_a": [
+    50.7,
+    82.7
+   ],
+   "wrist_crease_end_b": [
+    49.0,
+    138.3
+   ],
+   "knuckle_edge_index_side": [
+    142.3,
+    68.3
+   ],
+   "knuckle_edge_little_side": [
+    149.0,
+    146.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    240.28201219512198,
+    120.23628048780489
+   ],
+   "wrist_crease_end_a": [
+    59.64176829268293,
+    86.6234756097561
+   ],
+   "wrist_crease_end_b": [
+    64.90091463414635,
+    142.8734756097561
+   ],
+   "knuckle_edge_index_side": [
+    125.26676829268293,
+    70.84603658536587
+   ],
+   "knuckle_edge_little_side": [
+    138.3003048780488,
+    147.44664634146343
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 178.09524108389832,
+   "hand_breadth": 77.70152180574085,
+   "wrist_width": 56.495319454278054
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.442111617682091,
+   "wrist_crease_end_a": 9.764675164099458,
+   "wrist_crease_end_b": 16.545566335288836,
+   "knuckle_edge_index_side": 17.222464535866337,
+   "knuckle_edge_little_side": 10.725714729654488
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.363124754166628,
+   "wrist_crease_end_a": 9.777492974441808,
+   "wrist_crease_end_b": 16.05332027693053,
+   "knuckle_edge_index_side": 16.0675662678946,
+   "knuckle_edge_little_side": 10.736372270197126
+  },
+  "landmarks": {
+   "hand_length": 7.879118707982656,
+   "hand_breadth": 0.984245649371374,
+   "wrist_width": -0.8693363168988029
+  },
+  "snapped": {
+   "hand_length": 9.083965975955294,
+   "hand_breadth": 0.34262524507192893,
+   "wrist_width": -0.8196714762097912
+  },
+  "direct": {
+   "hand_length": 7.9047589161016845,
+   "hand_breadth": 0.9984781942591496,
+   "wrist_width": -0.8953194542780523
+  }
+ },
+ {
+  "id": "P636",
+  "secs": 10.081095218658447,
+  "_claude": {
+   "middle_fingertip": [
+    220,
+    107
+   ],
+   "wrist_crease_end_a": [
+    7,
+    47
+   ],
+   "wrist_crease_end_b": [
+    7,
+    118
+   ],
+   "knuckle_edge_index_side": [
+    123,
+    55
+   ],
+   "knuckle_edge_little_side": [
+    130,
+    145
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    223.16725978647685,
+    111.56583629893237
+   ],
+   "wrist_crease_end_a": [
+    31.352313167259783,
+    57.188612099644125
+   ],
+   "wrist_crease_end_b": [
+    7.437722419928825,
+    122.52669039145906
+   ],
+   "knuckle_edge_index_side": [
+    105.65836298932383,
+    53.98576512455515
+   ],
+   "knuckle_edge_little_side": [
+    106.93950177935942,
+    144.87544483985764
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 204.92528371364452,
+   "hand_breadth": 90.89870843609168,
+   "wrist_width": 69.57709483357051
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.556833240586026,
+   "wrist_crease_end_a": 26.39778348864368,
+   "wrist_crease_end_b": 4.54780461509024,
+   "knuckle_edge_index_side": 17.37127072475189,
+   "knuckle_edge_little_side": 23.060834594005602
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.496720669056069,
+   "wrist_crease_end_a": 25.692188009485147,
+   "wrist_crease_end_b": 4.690546861690839,
+   "knuckle_edge_index_side": 17.499812876282977,
+   "knuckle_edge_little_side": 23.065043682087943
+  },
+  "landmarks": {
+   "hand_length": 9.479123890303782,
+   "hand_breadth": -0.6268966674116427,
+   "wrist_width": 1.4229051664294872
+  },
+  "snapped": {
+   "hand_length": 9.68819313355732,
+   "hand_breadth": -1.62385195342911,
+   "wrist_width": -0.5569689442490926
+  },
+  "direct": {
+   "hand_length": 9.074716286355482,
+   "hand_breadth": -0.898708436091681,
+   "wrist_width": 1.4229051664294872
+  }
+ },
+ {
+  "id": "P223",
+  "secs": 9.565267086029053,
+  "_claude": {
+   "middle_fingertip": [
+    215.7,
+    105.0
+   ],
+   "wrist_crease_end_a": [
+    45.7,
+    61.7
+   ],
+   "wrist_crease_end_b": [
+    39.0,
+    118.3
+   ],
+   "knuckle_edge_index_side": [
+    127.3,
+    60.0
+   ],
+   "knuckle_edge_little_side": [
+    132.3,
+    132.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    219.96491228070172,
+    109.43859649122807
+   ],
+   "wrist_crease_end_a": [
+    55.333333333333336,
+    66.49122807017544
+   ],
+   "wrist_crease_end_b": [
+    45.01754385964912,
+    121.85964912280701
+   ],
+   "knuckle_edge_index_side": [
+    113.22807017543859,
+    60.38596491228069
+   ],
+   "knuckle_edge_little_side": [
+    126.28070175438596,
+    138.7017543859649
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 170.4741310665078,
+   "hand_breadth": 79.39605829020834,
+   "wrist_width": 56.3211999368521
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 6.1555353604721175,
+   "wrist_crease_end_a": 10.759041664179396,
+   "wrist_crease_end_b": 6.99156176975514,
+   "knuckle_edge_index_side": 14.077221952533558,
+   "knuckle_edge_little_side": 8.500176885165478
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.93921194067802,
+   "wrist_crease_end_a": 10.803741813865745,
+   "wrist_crease_end_b": 6.298343350656406,
+   "knuckle_edge_index_side": 13.63075479005132,
+   "knuckle_edge_little_side": 7.788386995481289
+  },
+  "landmarks": {
+   "hand_length": 3.5236347237459427,
+   "hand_breadth": -6.524321656586125,
+   "wrist_width": 0.6739752975482176
+  },
+  "snapped": {
+   "hand_length": 4.306763516141331,
+   "hand_breadth": -4.03839260331371,
+   "wrist_width": 2.3918499091763508
+  },
+  "direct": {
+   "hand_length": 3.5258689334922053,
+   "hand_breadth": -6.3960582902083445,
+   "wrist_width": 0.6788000631478965
+  }
+ },
+ {
+  "id": "P007",
+  "secs": 9.81320071220398,
+  "_claude": {
+   "middle_fingertip": [
+    100.7,
+    159.3
+   ],
+   "wrist_crease_end_a": [
+    291.7,
+    108.3
+   ],
+   "wrist_crease_end_b": [
+    293.3,
+    168.3
+   ],
+   "knuckle_edge_index_side": [
+    205.0,
+    111.7
+   ],
+   "knuckle_edge_little_side": [
+    211.7,
+    188.3
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    254.76190476190473,
+    102.9004329004329
+   ],
+   "wrist_crease_end_a": [
+    64.63203463203463,
+    98.48484848484848
+   ],
+   "wrist_crease_end_b": [
+    66.7099567099567,
+    153.8095238095238
+   ],
+   "knuckle_edge_index_side": [
+    129.3073593073593,
+    76.66666666666666
+   ],
+   "knuckle_edge_little_side": [
+    158.9177489177489,
+    153.29004329004326
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 190.51452290400823,
+   "hand_breadth": 82.14570602318106,
+   "wrist_width": 55.36368358357898
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 164.0609084086906,
+   "wrist_crease_end_a": 227.2799993303698,
+   "wrist_crease_end_b": 227.05290488872953,
+   "knuckle_edge_index_side": 83.40689599469371,
+   "knuckle_edge_little_side": 63.33769097577557
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 162.88955595706724,
+   "wrist_crease_end_a": 226.45846288366047,
+   "wrist_crease_end_b": 227.15444854616499,
+   "knuckle_edge_index_side": 83.11530324075697,
+   "knuckle_edge_little_side": 66.22622895177669
+  },
+  "landmarks": {
+   "hand_length": 2.4316872168438692,
+   "hand_breadth": -5.253248655764324,
+   "wrist_width": 4.657645958509654
+  },
+  "snapped": {
+   "hand_length": 0.1519252310646948,
+   "hand_breadth": 0.45709188477253804,
+   "wrist_width": 1.6986604894707398
+  },
+  "direct": {
+   "hand_length": 2.4854770959917687,
+   "hand_breadth": -5.145706023181063,
+   "wrist_width": 4.6363164164210175
+  }
+ },
+ {
+  "id": "P558",
+  "secs": 9.294095039367676,
+  "_claude": {
+   "middle_fingertip": [
+    44,
+    165
+   ],
+   "wrist_crease_end_a": [
+    246,
+    170
+   ],
+   "wrist_crease_end_b": [
+    236,
+    99
+   ],
+   "knuckle_edge_index_side": [
+    160,
+    196
+   ],
+   "knuckle_edge_little_side": [
+    143,
+    107
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    44.674295774647895,
+    169.32218309859158
+   ],
+   "wrist_crease_end_a": [
+    249.42781690140848,
+    175.66021126760566
+   ],
+   "wrist_crease_end_b": [
+    232.8785211267606,
+    101.012323943662
+   ],
+   "knuckle_edge_index_side": [
+    189.04049295774652,
+    196.43485915492963
+   ],
+   "knuckle_edge_little_side": [
+    142.56161971830988,
+    107.35035211267608
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 198.90720094651007,
+   "hand_breadth": 100.48052076183195,
+   "wrist_width": 76.46035752313068
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.374464713477377,
+   "wrist_crease_end_a": 6.61724416230138,
+   "wrist_crease_end_b": 3.713903338849204,
+   "knuckle_edge_index_side": 29.043748616760052,
+   "knuckle_edge_little_side": 0.5611807856932519
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 4.374464713477377,
+   "wrist_crease_end_a": 1.3302376468492318,
+   "wrist_crease_end_b": 3.1405587574856355,
+   "knuckle_edge_index_side": 27.906579965808103,
+   "knuckle_edge_little_side": 0.5611807856932519
+  },
+  "landmarks": {
+   "hand_length": 0.439858224173463,
+   "hand_breadth": -9.871470441237605,
+   "wrist_width": -4.7595904421572754
+  },
+  "snapped": {
+   "hand_length": 1.6537485038863053,
+   "hand_breadth": -2.2913609166071183,
+   "wrist_width": -1.5967778895360993
+  },
+  "direct": {
+   "hand_length": -0.9072009465100734,
+   "hand_breadth": -10.480520761831954,
+   "wrist_width": -5.460357523130682
+  }
+ },
+ {
+  "id": "B028",
+  "secs": 11.051048278808594,
+  "_claude": {
+   "middle_fingertip": [
+    298.7,
+    135.3
+   ],
+   "wrist_crease_end_a": [
+    90.8,
+    107.3
+   ],
+   "wrist_crease_end_b": [
+    92.4,
+    176.6
+   ],
+   "knuckle_edge_index_side": [
+    171.6,
+    87.5
+   ],
+   "knuckle_edge_little_side": [
+    198,
+    180
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    301.7150395778364,
+    135.3122251539138
+   ],
+   "wrist_crease_end_a": [
+    87.46701846965699,
+    107.69569041336852
+   ],
+   "wrist_crease_end_b": [
+    93.4476693051891,
+    175.76956904133684
+   ],
+   "knuckle_edge_index_side": [
+    161.52154793315745,
+    89.22603342128407
+   ],
+   "knuckle_edge_little_side": [
+    187.73087071240104,
+    183.50923482849603
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 211.35523552377393,
+   "hand_breadth": 97.85831936089784,
+   "wrist_width": 68.33608955648481
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.015064362548221,
+   "wrist_crease_end_a": 3.356387460475825,
+   "wrist_crease_end_b": 1.3368719273519059,
+   "knuckle_edge_index_side": 10.225183980497972,
+   "knuckle_edge_little_side": 10.852176989293543
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.05277777726887266,
+   "wrist_crease_end_a": 3.048173454882239,
+   "wrist_crease_end_b": 1.3368719273518948,
+   "knuckle_edge_index_side": 10.462972441024599,
+   "knuckle_edge_little_side": 11.039448488075735
+  },
+  "landmarks": {
+   "hand_length": -4.148496975048175,
+   "hand_breadth": -1.6647125047246902,
+   "wrist_width": 0.9823784011958452
+  },
+  "snapped": {
+   "hand_length": -0.8040092416910056,
+   "hand_breadth": 1.2246985808485817,
+   "wrist_width": 2.3046918661466833
+  },
+  "direct": {
+   "hand_length": -4.355235523773928,
+   "hand_breadth": -1.8583193608978377,
+   "wrist_width": 0.6639104435151921
+  }
+ },
+ {
+  "id": "P195",
+  "secs": 11.326727867126465,
+  "_claude": {
+   "middle_fingertip": [
+    226.7,
+    106.5
+   ],
+   "wrist_crease_end_a": [
+    22.5,
+    60.5
+   ],
+   "wrist_crease_end_b": [
+    22.5,
+    125.0
+   ],
+   "knuckle_edge_index_side": [
+    116.0,
+    56.5
+   ],
+   "knuckle_edge_little_side": [
+    142,
+    145
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    231.45454545454547,
+    109.92727272727272
+   ],
+   "wrist_crease_end_a": [
+    44.69090909090909,
+    68.47272727272727
+   ],
+   "wrist_crease_end_b": [
+    32.25454545454546,
+    131.52727272727273
+   ],
+   "knuckle_edge_index_side": [
+    106.87272727272727,
+    57.56363636363636
+   ],
+   "knuckle_edge_little_side": [
+    121.49090909090908,
+    146.36363636363635
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 193.2369863472363,
+   "hand_breadth": 89.99517342429769,
+   "wrist_width": 64.26926826232898
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.861049464596462,
+   "wrist_crease_end_a": 23.57966976966134,
+   "wrist_crease_end_b": 11.736969211895882,
+   "knuckle_edge_index_side": 9.189038565163717,
+   "knuckle_edge_little_side": 20.554374572085305
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.755751894106923,
+   "wrist_crease_end_a": 23.370572409102632,
+   "wrist_crease_end_b": 11.534812561391988,
+   "knuckle_edge_index_side": 9.209818292691192,
+   "knuckle_edge_little_side": 20.511329485967266
+  },
+  "landmarks": {
+   "hand_length": 11.425424710583485,
+   "hand_breadth": 2.245002204329552,
+   "wrist_width": 0.23073173767102162
+  },
+  "snapped": {
+   "hand_length": 12.959521867621703,
+   "hand_breadth": 4.005417590392781,
+   "wrist_width": 3.0772650972698443
+  },
+  "direct": {
+   "hand_length": 11.263013652763703,
+   "hand_breadth": 0.004826575702310265,
+   "wrist_width": 0.23073173767102162
+  }
+ },
+ {
+  "id": "P086",
+  "secs": 9.343374967575073,
+  "_claude": {
+   "middle_fingertip": [
+    235.3,
+    112.7
+   ],
+   "wrist_crease_end_a": [
+    45,
+    76
+   ],
+   "wrist_crease_end_b": [
+    42.7,
+    136.7
+   ],
+   "knuckle_edge_index_side": [
+    140.0,
+    66.7
+   ],
+   "knuckle_edge_little_side": [
+    147,
+    150
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    235.60842433697348,
+    112.75351014040562
+   ],
+   "wrist_crease_end_a": [
+    46.06084243369735,
+    77.18408736349456
+   ],
+   "wrist_crease_end_b": [
+    41.84867394695788,
+    135.6864274570983
+   ],
+   "knuckle_edge_index_side": [
+    120.47581903276132,
+    64.78159126365055
+   ],
+   "knuckle_edge_little_side": [
+    132.17628705148206,
+    149.49297971918878
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 191.75778488763245,
+   "hand_breadth": 85.51561428138257,
+   "wrist_width": 58.653782143936425
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 0.3130317983268729,
+   "wrist_crease_end_a": 1.5897954439236544,
+   "wrist_crease_end_b": 1.3236636084415456,
+   "knuckle_edge_index_side": 19.618204161471734,
+   "knuckle_edge_little_side": 14.83238130393135
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.2884733076296467,
+   "wrist_crease_end_a": 1.1803011677698092,
+   "wrist_crease_end_b": 1.838861347321793,
+   "knuckle_edge_index_side": 19.61497264123867,
+   "knuckle_edge_little_side": 14.847513589044603
+  },
+  "landmarks": {
+   "hand_length": -0.20250565993794112,
+   "hand_breadth": -1.922014047871869,
+   "wrist_width": 2.089777185427856
+  },
+  "snapped": {
+   "hand_length": -0.1739622117313786,
+   "hand_breadth": -1.556629585811649,
+   "wrist_width": 2.057739735266118
+  },
+  "direct": {
+   "hand_length": -0.15778488763245946,
+   "hand_breadth": -1.9156142813825738,
+   "wrist_width": 2.146217856063572
+  }
+ },
+ {
+  "id": "P367",
+  "secs": 9.517596006393433,
+  "_claude": {
+   "middle_fingertip": [
+    236,
+    130
+   ],
+   "wrist_crease_end_a": [
+    67,
+    101
+   ],
+   "wrist_crease_end_b": [
+    73,
+    159
+   ],
+   "knuckle_edge_index_side": [
+    147.0,
+    88.5
+   ],
+   "knuckle_edge_little_side": [
+    145,
+    165
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    238.72324159021403,
+    130.3134556574923
+   ],
+   "wrist_crease_end_a": [
+    69.22782874617737,
+    105.16055045871558
+   ],
+   "wrist_crease_end_b": [
+    76.56727828746176,
+    160.28287461773698
+   ],
+   "knuckle_edge_index_side": [
+    130.0076452599388,
+    88.5703363914373
+   ],
+   "knuckle_edge_little_side": [
+    151.10856269113148,
+    167.01070336391436
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 165.84317449391256,
+   "hand_breadth": 81.22893503681358,
+   "wrist_width": 55.60879552967583
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.7412222105997497,
+   "wrist_crease_end_a": 4.719470419635301,
+   "wrist_crease_end_b": 3.790942055087352,
+   "knuckle_edge_index_side": 16.992500311020752,
+   "knuckle_edge_little_side": 6.430977077329697
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.6477605112026963,
+   "wrist_crease_end_a": 2.233606360146746,
+   "wrist_crease_end_b": 3.6386457912363492,
+   "knuckle_edge_index_side": 16.997786044911937,
+   "knuckle_edge_little_side": 6.329040417910584
+  },
+  "landmarks": {
+   "hand_length": 0.1568255060874435,
+   "hand_breadth": -4.702795711743747,
+   "wrist_width": 2.700723418777173
+  },
+  "snapped": {
+   "hand_length": 2.879148339262713,
+   "hand_breadth": -1.5371677218783617,
+   "wrist_width": 0.7117158316390615
+  },
+  "direct": {
+   "hand_length": 0.1568255060874435,
+   "hand_breadth": -4.228935036813581,
+   "wrist_width": 2.391204470324169
+  }
+ },
+ {
+  "id": "P167",
+  "secs": 10.830708026885986,
+  "_claude": {
+   "middle_fingertip": [
+    104.3,
+    122.3
+   ],
+   "wrist_crease_end_a": [
+    295.7,
+    152.7
+   ],
+   "wrist_crease_end_b": [
+    297.3,
+    94.0
+   ],
+   "knuckle_edge_index_side": [
+    202.3,
+    170.0
+   ],
+   "knuckle_edge_little_side": [
+    195.7,
+    91.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    108.26342281879197,
+    126.38422818791948
+   ],
+   "wrist_crease_end_a": [
+    293.3305369127517,
+    154.23657718120808
+   ],
+   "wrist_crease_end_b": [
+    287.2063758389262,
+    96.01510067114094
+   ],
+   "knuckle_edge_index_side": [
+    230.91442953020137,
+    169.33724832214767
+   ],
+   "knuckle_edge_little_side": [
+    205.91442953020135,
+    92.82718120805369
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 182.00938377906746,
+   "hand_breadth": 80.49093346336075,
+   "wrist_width": 58.54268251344876
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.691189711432655,
+   "wrist_crease_end_a": 2.824079452784842,
+   "wrist_crease_end_b": 10.292807169079087,
+   "knuckle_edge_index_side": 28.62210364605222,
+   "knuckle_edge_little_side": 10.276434600737694
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.4180880159577702,
+   "wrist_crease_end_a": 2.3753903242685963,
+   "wrist_crease_end_b": 9.179944432985494,
+   "knuckle_edge_index_side": 28.15641354977419,
+   "knuckle_edge_little_side": 10.260255049518301
+  },
+  "landmarks": {
+   "hand_length": 10.193484305672627,
+   "hand_breadth": -1.9132648799775893,
+   "wrist_width": 0.17911923002636598
+  },
+  "snapped": {
+   "hand_length": 5.332920276607268,
+   "hand_breadth": 1.5348077537853726,
+   "wrist_width": -0.8721624109831723
+  },
+  "direct": {
+   "hand_length": 9.990616220932537,
+   "hand_breadth": -1.9909334633607472,
+   "wrist_width": 0.15731748655124278
+  }
+ },
+ {
+  "id": "P158",
+  "secs": 9.66845417022705,
+  "_claude": {
+   "middle_fingertip": [
+    273.5,
+    132.7
+   ],
+   "wrist_crease_end_a": [
+    61.5,
+    101.0
+   ],
+   "wrist_crease_end_b": [
+    64.8,
+    168.3
+   ],
+   "knuckle_edge_index_side": [
+    156.0,
+    80.0
+   ],
+   "knuckle_edge_little_side": [
+    163.0,
+    170.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    278.08388157894734,
+    135.97861842105263
+   ],
+   "wrist_crease_end_a": [
+    64.43256578947368,
+    104.5641447368421
+   ],
+   "wrist_crease_end_b": [
+    68.13322368421052,
+    170.35361842105263
+   ],
+   "knuckle_edge_index_side": [
+    138.61019736842104,
+    84.08717105263158
+   ],
+   "knuckle_edge_little_side": [
+    164.26809210526315,
+    174.30098684210523
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 211.8061595098364,
+   "hand_breadth": 93.79157809539169,
+   "wrist_width": 65.8934724877913
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.635717264082584,
+   "wrist_crease_end_a": 4.615524868825931,
+   "wrist_crease_end_b": 3.9150643351378815,
+   "knuckle_edge_index_side": 17.863655918616995,
+   "knuckle_edge_little_side": 4.484032270556609
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.095237056273826,
+   "wrist_crease_end_a": 3.107815264970463,
+   "wrist_crease_end_b": 3.4666163676799147,
+   "knuckle_edge_index_side": 17.44772387091841,
+   "knuckle_edge_little_side": 1.2685045852993593
+  },
+  "landmarks": {
+   "hand_length": -1.447121196765579,
+   "hand_breadth": -3.519766326711647,
+   "wrist_width": 1.4873853280602418
+  },
+  "snapped": {
+   "hand_length": 2.2875375274914234,
+   "hand_breadth": -1.8580272133672366,
+   "wrist_width": 0.19064898712211686
+  },
+  "direct": {
+   "hand_length": -1.306159509836391,
+   "hand_breadth": -3.791578095391685,
+   "wrist_width": 1.1065275122087002
+  }
+ },
+ {
+  "id": "P625",
+  "secs": 9.086202144622803,
+  "_claude": {
+   "middle_fingertip": [
+    280,
+    122
+   ],
+   "wrist_crease_end_a": [
+    82,
+    71
+   ],
+   "wrist_crease_end_b": [
+    78,
+    139
+   ],
+   "knuckle_edge_index_side": [
+    180,
+    71
+   ],
+   "knuckle_edge_little_side": [
+    188,
+    162
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    281.1039484286865,
+    121.23287671232877
+   ],
+   "wrist_crease_end_a": [
+    87.71152296535053,
+    70.46736502820306
+   ],
+   "wrist_crease_end_b": [
+    77.07493956486704,
+    137.42949234488316
+   ],
+   "knuckle_edge_index_side": [
+    160.71716357775986,
+    72.40128928283643
+   ],
+   "knuckle_edge_little_side": [
+    169.09750201450444,
+    166.35777598710717
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 199.4610269180911,
+   "hand_breadth": 94.32948354636626,
+   "wrist_width": 67.80164748153776
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.3443140524769315,
+   "wrist_crease_end_a": 5.736304960242925,
+   "wrist_crease_end_b": 1.8226988515465157,
+   "knuckle_edge_index_side": 19.333685425729442,
+   "knuckle_edge_little_side": 19.398315433188305
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.7741339769793769,
+   "wrist_crease_end_a": 5.836079077921062,
+   "wrist_crease_end_b": 1.8226988515465157,
+   "knuckle_edge_index_side": 18.963737440301063,
+   "knuckle_edge_little_side": 18.930238055622407
+  },
+  "landmarks": {
+   "hand_length": 1.260172759471601,
+   "hand_breadth": -2.978512013492022,
+   "wrist_width": 0.31589798216785425
+  },
+  "snapped": {
+   "hand_length": 2.2287789169529617,
+   "hand_breadth": -0.29284765966043835,
+   "wrist_width": -0.34960690619432455
+  },
+  "direct": {
+   "hand_length": 0.5389730819088925,
+   "hand_breadth": -3.329483546366262,
+   "wrist_width": 0.19835251846224367
+  }
+ },
+ {
+  "id": "P508",
+  "secs": 9.378345012664795,
+  "_claude": {
+   "middle_fingertip": [
+    286.0,
+    123.3
+   ],
+   "wrist_crease_end_a": [
+    100.7,
+    96.7
+   ],
+   "wrist_crease_end_b": [
+    99.5,
+    160.0
+   ],
+   "knuckle_edge_index_side": [
+    184,
+    85
+   ],
+   "knuckle_edge_little_side": [
+    197.0,
+    166.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    289.29180887372013,
+    127.0051194539249
+   ],
+   "wrist_crease_end_a": [
+    111.30546075085323,
+    101.23720136518772
+   ],
+   "wrist_crease_end_b": [
+    107.03924914675768,
+    161.98805460750853
+   ],
+   "knuckle_edge_index_side": [
+    171.20307167235492,
+    89.12116040955631
+   ],
+   "knuckle_edge_little_side": [
+    194.75255972696243,
+    167.7901023890785
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 180.17837499846038,
+   "hand_breadth": 82.11809069755294,
+   "wrist_width": 60.90046577096862
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.956199736588044,
+   "wrist_crease_end_a": 11.535250060841747,
+   "wrist_crease_end_b": 7.796963435807709,
+   "knuckle_edge_index_side": 13.444156267470985,
+   "knuckle_edge_little_side": 2.497861285088877
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.203650014193347,
+   "wrist_crease_end_a": 11.412731616980214,
+   "wrist_crease_end_b": 7.76900189413044,
+   "knuckle_edge_index_side": 13.444156267470985,
+   "knuckle_edge_little_side": 2.382278230202915
+  },
+  "landmarks": {
+   "hand_length": 5.790204336867134,
+   "hand_breadth": 0.6097159940304948,
+   "wrist_width": 2.4109076148615074
+  },
+  "snapped": {
+   "hand_length": 6.762272148048538,
+   "hand_breadth": 0.9060021911983256,
+   "wrist_width": 3.787674993436994
+  },
+  "direct": {
+   "hand_length": 4.821625001539616,
+   "hand_breadth": -0.11809069755294388,
+   "wrist_width": 2.099534229031377
+  }
+ },
+ {
+  "id": "B027",
+  "secs": 10.400602102279663,
+  "_claude": {
+   "middle_fingertip": [
+    268.0,
+    116.7
+   ],
+   "wrist_crease_end_a": [
+    72.3,
+    111.7
+   ],
+   "wrist_crease_end_b": [
+    70.7,
+    180.0
+   ],
+   "knuckle_edge_index_side": [
+    155.7,
+    85.0
+   ],
+   "knuckle_edge_little_side": [
+    187.3,
+    170.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    269.8283261802575,
+    118.92703862660943
+   ],
+   "wrist_crease_end_a": [
+    78.41201716738196,
+    113.94849785407725
+   ],
+   "wrist_crease_end_b": [
+    83.04721030042917,
+    182.96137339055792
+   ],
+   "knuckle_edge_index_side": [
+    141.93133047210299,
+    90.60085836909872
+   ],
+   "knuckle_edge_little_side": [
+    179.35622317596565,
+    180.72961373390558
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 191.3902289821955,
+   "hand_breadth": 97.59003605647882,
+   "wrist_width": 69.16835985618295
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.8814020312731965,
+   "wrist_crease_end_a": 6.512487731593958,
+   "wrist_crease_end_b": 12.697375105167552,
+   "knuckle_edge_index_side": 14.864248216413188,
+   "knuckle_edge_little_side": 13.35021352296961
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.8814020312731965,
+   "wrist_crease_end_a": 6.512487731593958,
+   "wrist_crease_end_b": 12.697375105167552,
+   "knuckle_edge_index_side": 14.864248216413188,
+   "knuckle_edge_little_side": 13.350213522969627
+  },
+  "landmarks": {
+   "hand_length": 7.260148565897765,
+   "hand_breadth": -6.906189644893473,
+   "wrist_width": -0.8496215774354425
+  },
+  "snapped": {
+   "hand_length": 7.260148565897765,
+   "hand_breadth": -6.906189644893459,
+   "wrist_width": -0.8496215774354425
+  },
+  "direct": {
+   "hand_length": 7.209771017804485,
+   "hand_breadth": -6.89003605647882,
+   "wrist_width": -0.8683598561829484
+  }
+ },
+ {
+  "id": "P285",
+  "secs": 9.101337194442749,
+  "_claude": {
+   "middle_fingertip": [
+    243,
+    105
+   ],
+   "wrist_crease_end_a": [
+    38,
+    68
+   ],
+   "wrist_crease_end_b": [
+    38,
+    148
+   ],
+   "knuckle_edge_index_side": [
+    143,
+    62
+   ],
+   "knuckle_edge_little_side": [
+    140,
+    151
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    247.5494071146245,
+    108.10276679841895
+   ],
+   "wrist_crease_end_a": [
+    43.91304347826087,
+    71.73913043478261
+   ],
+   "wrist_crease_end_b": [
+    42.33201581027668,
+    141.62055335968378
+   ],
+   "knuckle_edge_index_side": [
+    123.91304347826086,
+    58.77470355731225
+   ],
+   "knuckle_edge_little_side": [
+    141.30434782608697,
+    154.2687747035573
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 204.43182958520487,
+   "hand_breadth": 97.06479841323954,
+   "wrist_width": 69.89930556519023
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.506747397508536,
+   "wrist_crease_end_a": 6.996083160177626,
+   "wrist_crease_end_b": 7.711270998812647,
+   "knuckle_edge_index_side": 19.35754236482448,
+   "knuckle_edge_little_side": 3.519404965904605
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.752445231776404,
+   "wrist_crease_end_a": 4.287749189340606,
+   "wrist_crease_end_b": 7.711270998812647,
+   "knuckle_edge_index_side": 19.47971473372585,
+   "knuckle_edge_little_side": 1.0649531613460512
+  },
+  "landmarks": {
+   "hand_length": 0.5901204591745284,
+   "hand_breadth": -8.014250969666804,
+   "wrist_width": 10.100694434809768
+  },
+  "snapped": {
+   "hand_length": 1.1817508136696802,
+   "hand_breadth": -4.383144948873181,
+   "wrist_width": 5.785714235442853
+  },
+  "direct": {
+   "hand_length": 0.5681704147951336,
+   "hand_breadth": -8.064798413239544,
+   "wrist_width": 10.100694434809768
+  }
+ },
+ {
+  "id": "P501",
+  "secs": 10.499081134796143,
+  "_claude": {
+   "middle_fingertip": [
+    273,
+    165
+   ],
+   "wrist_crease_end_a": [
+    62,
+    166
+   ],
+   "wrist_crease_end_b": [
+    69,
+    96
+   ],
+   "knuckle_edge_index_side": [
+    140,
+    205
+   ],
+   "knuckle_edge_little_side": [
+    168,
+    112
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    273.0042918454936,
+    168.8841201716738
+   ],
+   "wrist_crease_end_a": [
+    63.30472103004291,
+    173.94849785407723
+   ],
+   "wrist_crease_end_b": [
+    77.03862660944206,
+    98.6695278969957
+   ],
+   "knuckle_edge_index_side": [
+    123.73390557939912,
+    203.13304721030042
+   ],
+   "knuckle_edge_little_side": [
+    172.06008583690985,
+    113.60515021459226
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 205.43176129930617,
+   "hand_breadth": 101.73821326697039,
+   "wrist_width": 76.52152298708536
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.8841225428584316,
+   "wrist_crease_end_a": 8.05486903074821,
+   "wrist_crease_end_b": 8.470294974725986,
+   "knuckle_edge_index_side": 16.372884303593857,
+   "knuckle_edge_little_side": 4.365868094031417
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.8841225428584316,
+   "wrist_crease_end_a": 4.87210187848461,
+   "wrist_crease_end_b": 8.03862711864837,
+   "knuckle_edge_index_side": 16.023135408398254,
+   "knuckle_edge_little_side": 4.499112742380892
+  },
+  "landmarks": {
+   "hand_length": 4.8353307526837455,
+   "hand_breadth": -4.614580715464157,
+   "wrist_width": -6.172393639239132
+  },
+  "snapped": {
+   "hand_length": 5.686754652700699,
+   "hand_breadth": -1.134480179618663,
+   "wrist_width": -2.8397749079307886
+  },
+  "direct": {
+   "hand_length": 4.568238700693826,
+   "hand_breadth": -5.738213266970391,
+   "wrist_width": -6.521522987085362
+  }
+ },
+ {
+  "id": "P067",
+  "secs": 11.19203805923462,
+  "_claude": {
+   "middle_fingertip": [
+    314,
+    165
+   ],
+   "wrist_crease_end_a": [
+    127.5,
+    143.5
+   ],
+   "wrist_crease_end_b": [
+    127.5,
+    207.0
+   ],
+   "knuckle_edge_index_side": [
+    216,
+    132
+   ],
+   "knuckle_edge_little_side": [
+    229,
+    205
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    318.1958762886598,
+    165.20618556701032
+   ],
+   "wrist_crease_end_a": [
+    138.47082474226804,
+    146.40896907216495
+   ],
+   "wrist_crease_end_b": [
+    139.02061855670104,
+    208.91752577319588
+   ],
+   "knuckle_edge_index_side": [
+    203.76288659793815,
+    131.28865979381445
+   ],
+   "knuckle_edge_little_side": [
+    224.75948453608248,
+    209.63917525773195
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 179.88200685477105,
+   "hand_breadth": 81.11510585851234,
+   "wrist_width": 62.51097450915629
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.200939218529701,
+   "wrist_crease_end_a": 11.349938175530857,
+   "wrist_crease_end_b": 11.67910771505575,
+   "knuckle_edge_index_side": 12.25777097615459,
+   "knuckle_edge_little_side": 6.285214274125895
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 4.200939218529701,
+   "wrist_crease_end_a": 11.349938175530857,
+   "wrist_crease_end_b": 11.67910771505575,
+   "knuckle_edge_index_side": 12.25777097615459,
+   "knuckle_edge_little_side": 6.285214274125895
+  },
+  "landmarks": {
+   "hand_length": 6.899449665944616,
+   "hand_breadth": -6.966606210845825,
+   "wrist_width": 0.9890254908437086
+  },
+  "snapped": {
+   "hand_length": 6.899449665944616,
+   "hand_breadth": -6.966606210845825,
+   "wrist_width": 0.9890254908437086
+  },
+  "direct": {
+   "hand_length": 7.117993145228951,
+   "hand_breadth": -7.115105858512337,
+   "wrist_width": 0.9890254908437086
+  }
+ },
+ {
+  "id": "P152",
+  "secs": 8.161566019058228,
+  "_claude": {
+   "middle_fingertip": [
+    260,
+    101
+   ],
+   "wrist_crease_end_a": [
+    64,
+    143
+   ],
+   "wrist_crease_end_b": [
+    66,
+    78
+   ],
+   "knuckle_edge_index_side": [
+    164,
+    153
+   ],
+   "knuckle_edge_little_side": [
+    155,
+    71
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    263.7254901960784,
+    104.98039215686275
+   ],
+   "wrist_crease_end_a": [
+    65.37254901960785,
+    147.33333333333334
+   ],
+   "wrist_crease_end_b": [
+    75.88235294117648,
+    78.7843137254902
+   ],
+   "knuckle_edge_index_side": [
+    133.84313725490196,
+    161.45098039215688
+   ],
+   "knuckle_edge_little_side": [
+    161.2941176470588,
+    77.6078431372549
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 193.2669495862748,
+   "hand_breadth": 88.22260475204136,
+   "wrist_width": 69.35001130256782
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.451861968492117,
+   "wrist_crease_end_a": 4.545510817169432,
+   "wrist_crease_end_b": 9.91342764506665,
+   "knuckle_edge_index_side": 31.318611722349733,
+   "knuckle_edge_little_side": 9.125760674134726
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.677376405088836,
+   "wrist_crease_end_a": 1.5258883496740274,
+   "wrist_crease_end_b": 10.879084476486094,
+   "knuckle_edge_index_side": 30.160234646646764,
+   "knuckle_edge_little_side": 6.421860493292374
+  },
+  "landmarks": {
+   "hand_length": 1.9643235233374412,
+   "hand_breadth": -5.7301808574799935,
+   "wrist_width": -4.319249351011393
+  },
+  "snapped": {
+   "hand_length": 3.306192017556725,
+   "hand_breadth": -3.0789353194614364,
+   "wrist_width": -5.985106890810755
+  },
+  "direct": {
+   "hand_length": 1.7330504137252092,
+   "hand_breadth": -6.222604752041363,
+   "wrist_width": -4.350011302567822
+  }
+ },
+ {
+  "id": "P404",
+  "secs": 10.404926061630249,
+  "_claude": {
+   "middle_fingertip": [
+    250.5,
+    131.5
+   ],
+   "wrist_crease_end_a": [
+    79.0,
+    102.5
+   ],
+   "wrist_crease_end_b": [
+    79,
+    168
+   ],
+   "knuckle_edge_index_side": [
+    157,
+    95
+   ],
+   "knuckle_edge_little_side": [
+    172,
+    159
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    252.0849420849421,
+    131.6988416988417
+   ],
+   "wrist_crease_end_a": [
+    79.65250965250966,
+    103.05019305019306
+   ],
+   "wrist_crease_end_b": [
+    73.3976833976834,
+    165.36679536679537
+   ],
+   "knuckle_edge_index_side": [
+    139.4980694980695,
+    93.08880308880309
+   ],
+   "knuckle_edge_little_side": [
+    152.93436293436295,
+    172.31660231660234
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 175.5777825600837,
+   "hand_breadth": 80.35905768354088,
+   "wrist_width": 62.62971958873542
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.5973664056248535,
+   "wrist_crease_end_a": 0.8535111241800101,
+   "wrist_crease_end_b": 6.190292234856331,
+   "knuckle_edge_index_side": 17.605971854111715,
+   "knuckle_edge_little_side": 23.25576087719196
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.3752486149886563,
+   "wrist_crease_end_a": 0.7568760357410667,
+   "wrist_crease_end_b": 5.937153432664124,
+   "knuckle_edge_index_side": 17.525634114216242,
+   "knuckle_edge_little_side": 23.25576087719196
+  },
+  "landmarks": {
+   "hand_length": -4.0367889171646425,
+   "hand_breadth": -14.624743965361702,
+   "wrist_width": 2.8702804112645808
+  },
+  "snapped": {
+   "hand_length": -2.190291020981533,
+   "hand_breadth": -13.650737362909211,
+   "wrist_width": 3.3736473287517654
+  },
+  "direct": {
+   "hand_length": -4.577782560083705,
+   "hand_breadth": -14.359057683540883,
+   "wrist_width": 2.3702804112645808
+  }
+ },
+ {
+  "id": "P261",
+  "secs": 11.073637247085571,
+  "_claude": {
+   "middle_fingertip": [
+    190,
+    46
+   ],
+   "wrist_crease_end_a": [
+    59,
+    143
+   ],
+   "wrist_crease_end_b": [
+    91,
+    180
+   ],
+   "knuckle_edge_index_side": [
+    86,
+    92
+   ],
+   "knuckle_edge_little_side": [
+    159,
+    108
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    192.6820728291316,
+    47.30392156862745
+   ],
+   "wrist_crease_end_a": [
+    56.54761904761904,
+    147.30392156862743
+   ],
+   "wrist_crease_end_b": [
+    96.3235294117647,
+    181.75770308123245
+   ],
+   "knuckle_edge_index_side": [
+    84.27871148459383,
+    95.48319327731092
+   ],
+   "knuckle_edge_little_side": [
+    149.26470588235293,
+    135.5392156862745
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 165.09207235061174,
+   "hand_breadth": 76.3391406756257,
+   "wrist_width": 52.62305678896726
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.9822350876310755,
+   "wrist_crease_end_a": 4.95357579981344,
+   "wrist_crease_end_b": 5.6062006314167725,
+   "knuckle_edge_index_side": 3.8852888644698163,
+   "knuckle_edge_little_side": 29.209319611593852
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.142310976775004,
+   "wrist_crease_end_a": 4.95357579981344,
+   "wrist_crease_end_b": 3.5475927835618553,
+   "knuckle_edge_index_side": 3.8852888644698163,
+   "knuckle_edge_little_side": 31.537839693999313
+  },
+  "landmarks": {
+   "hand_length": -2.1035758240163602,
+   "hand_breadth": -1.606283109492182,
+   "wrist_width": -3.704757554427225
+  },
+  "snapped": {
+   "hand_length": -1.3744122701481558,
+   "hand_breadth": -2.7871938020799973,
+   "wrist_width": 0.5987015017502131
+  },
+  "direct": {
+   "hand_length": -2.092072350611744,
+   "hand_breadth": -1.3391406756256998,
+   "wrist_width": -3.6230567889672614
+  }
+ },
+ {
+  "id": "P112",
+  "secs": 10.402904987335205,
+  "_claude": {
+   "middle_fingertip": [
+    254.0,
+    113.3
+   ],
+   "wrist_crease_end_a": [
+    64,
+    106
+   ],
+   "wrist_crease_end_b": [
+    64.0,
+    169.3
+   ],
+   "knuckle_edge_index_side": [
+    149.0,
+    88.3
+   ],
+   "knuckle_edge_little_side": [
+    175.7,
+    165.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    256.1953931691819,
+    118.2287529785544
+   ],
+   "wrist_crease_end_a": [
+    68.8244638602065,
+    109.57108816521048
+   ],
+   "wrist_crease_end_b": [
+    75.25814138204925,
+    172.87529785544083
+   ],
+   "knuckle_edge_index_side": [
+    121.72359015091342,
+    89.07863383637807
+   ],
+   "knuckle_edge_little_side": [
+    157.70452740270056,
+    165.72676727561557
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 185.58414085787504,
+   "hand_breadth": 84.67327916902829,
+   "wrist_width": 63.63030072976018
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.395586816176661,
+   "wrist_crease_end_a": 6.002343061017509,
+   "wrist_crease_end_b": 11.812218340909952,
+   "knuckle_edge_index_side": 27.28752104729376,
+   "knuckle_edge_little_side": 18.01014227242695
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.365154673456014,
+   "wrist_crease_end_a": 4.825410530553776,
+   "wrist_crease_end_b": 11.619513119563676,
+   "knuckle_edge_index_side": 26.98111332816173,
+   "knuckle_edge_little_side": 17.976836140183792
+  },
+  "landmarks": {
+   "hand_length": 5.96982673350638,
+   "hand_breadth": -3.4588715802266563,
+   "wrist_width": -0.3303007297601681
+  },
+  "snapped": {
+   "hand_length": 6.254984452891534,
+   "hand_breadth": 3.2382925632780513,
+   "wrist_width": -3.296967396426851
+  },
+  "direct": {
+   "hand_length": 6.0158591421249525,
+   "hand_breadth": -3.473279169028288,
+   "wrist_width": -0.3303007297601823
+  }
+ },
+ {
+  "id": "P027",
+  "secs": 11.62827181816101,
+  "_claude": {
+   "middle_fingertip": [
+    227.7,
+    156.0
+   ],
+   "wrist_crease_end_a": [
+    29,
+    103
+   ],
+   "wrist_crease_end_b": [
+    25,
+    169
+   ],
+   "knuckle_edge_index_side": [
+    113,
+    94
+   ],
+   "knuckle_edge_little_side": [
+    127,
+    182
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    228.21698906644238,
+    158.8309503784693
+   ],
+   "wrist_crease_end_a": [
+    30.992430613961314,
+    104.07905803195963
+   ],
+   "wrist_crease_end_b": [
+    17.283431455004205,
+    171.2783851976451
+   ],
+   "knuckle_edge_index_side": [
+    103.65853658536587,
+    91.71572750210261
+   ],
+   "knuckle_edge_little_side": [
+    116.02186711522289,
+    182.54835996635828
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 205.17231467447658,
+   "hand_breadth": 91.67016451483573,
+   "wrist_width": 68.5834253261028
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.877769577324861,
+   "wrist_crease_end_a": 2.265865394895923,
+   "wrist_crease_end_b": 8.045897663932022,
+   "knuckle_edge_index_side": 9.616695876006395,
+   "knuckle_edge_little_side": 10.99181969869089
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.8392541802929636,
+   "wrist_crease_end_a": 2.265865394895923,
+   "wrist_crease_end_b": 8.045897663932022,
+   "knuckle_edge_index_side": 9.54301327415916,
+   "knuckle_edge_little_side": 10.99181969869089
+  },
+  "landmarks": {
+   "hand_length": -3.4782641920689628,
+   "hand_breadth": -2.563486875053883,
+   "wrist_width": -2.462324306836635
+  },
+  "snapped": {
+   "hand_length": -3.1797405535450878,
+   "hand_breadth": -2.2342781057562036,
+   "wrist_width": -2.462324306836635
+  },
+  "direct": {
+   "hand_length": -4.172314674476581,
+   "hand_breadth": -3.670164514835733,
+   "wrist_width": -2.583425326102798
+  }
+ },
+ {
+  "id": "P584",
+  "secs": 10.890300750732422,
+  "_claude": {
+   "middle_fingertip": [
+    298.6,
+    122.5
+   ],
+   "wrist_crease_end_a": [
+    99,
+    131
+   ],
+   "wrist_crease_end_b": [
+    107,
+    194
+   ],
+   "knuckle_edge_index_side": [
+    171,
+    97
+   ],
+   "knuckle_edge_little_side": [
+    197.5,
+    176.0
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    302.4663677130045,
+    120.64278026905829
+   ],
+   "wrist_crease_end_a": [
+    104.43946188340807,
+    129.1928251121076
+   ],
+   "wrist_crease_end_b": [
+    118.16143497757848,
+    196.36771300448433
+   ],
+   "knuckle_edge_index_side": [
+    157.1748878923767,
+    99.95515695067265
+   ],
+   "knuckle_edge_little_side": [
+    206.0538116591928,
+    178.96860986547085
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 195.75488922780633,
+   "hand_breadth": 92.9100367566457,
+   "wrist_width": 68.56207485884974
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.289296494900145,
+   "wrist_crease_end_a": 5.73180832342448,
+   "wrist_crease_end_b": 11.409806993561133,
+   "knuckle_edge_index_side": 14.137421171892049,
+   "knuckle_edge_little_side": 9.054299444701043
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.5874561940324702,
+   "wrist_crease_end_a": 5.826901373895224,
+   "wrist_crease_end_b": 11.236766055018197,
+   "knuckle_edge_index_side": 14.137421171892049,
+   "knuckle_edge_little_side": 6.324822746852815
+  },
+  "landmarks": {
+   "hand_length": 3.893201171275649,
+   "hand_breadth": -9.583870398172195,
+   "wrist_width": -5.056169621620029
+  },
+  "snapped": {
+   "hand_length": 7.85271268222931,
+   "hand_breadth": -3.305969388646787,
+   "wrist_width": -2.4493764652061145
+  },
+  "direct": {
+   "hand_length": 3.2451107721936694,
+   "hand_breadth": -9.910036756645695,
+   "wrist_width": -5.062074858849741
+  }
+ },
+ {
+  "id": "P405",
+  "secs": 10.094053030014038,
+  "_claude": {
+   "middle_fingertip": [
+    253,
+    131
+   ],
+   "wrist_crease_end_a": [
+    65,
+    99
+   ],
+   "wrist_crease_end_b": [
+    68,
+    170
+   ],
+   "knuckle_edge_index_side": [
+    153,
+    82
+   ],
+   "knuckle_edge_little_side": [
+    160,
+    163
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    251.08108108108107,
+    130.0
+   ],
+   "wrist_crease_end_a": [
+    64.13127413127414,
+    100.65637065637065
+   ],
+   "wrist_crease_end_b": [
+    67.2972972972973,
+    159.34362934362935
+   ],
+   "knuckle_edge_index_side": [
+    128.76447876447875,
+    82.35521235521236
+   ],
+   "knuckle_edge_little_side": [
+    146.67953667953668,
+    163.66795366795367
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 185.36679536679534,
+   "hand_breadth": 83.2629041043649,
+   "wrist_width": 58.77259595179556
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.163850692026834,
+   "wrist_crease_end_a": 1.8703604963426848,
+   "wrist_crease_end_b": 10.67951434543459,
+   "knuckle_edge_index_side": 24.23812421320381,
+   "knuckle_edge_little_side": 13.337200050023295
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.1352781262719605,
+   "wrist_crease_end_a": 1.088809934533087,
+   "wrist_crease_end_b": 8.047885273211447,
+   "knuckle_edge_index_side": 24.257055185919782,
+   "knuckle_edge_little_side": 13.337200050023295
+  },
+  "landmarks": {
+   "hand_length": 1.166043565120333,
+   "hand_breadth": -1.9609976076535247,
+   "wrist_width": 12.290756065963912
+  },
+  "snapped": {
+   "hand_length": -2.525865716031518,
+   "hand_breadth": -1.2967864431968508,
+   "wrist_width": 6.428801442909268
+  },
+  "direct": {
+   "hand_length": 0.6332046332046559,
+   "hand_breadth": -2.2629041043649067,
+   "wrist_width": 12.227404048204441
+  }
+ },
+ {
+  "id": "B029",
+  "secs": 16.26729702949524,
+  "_claude": {
+   "middle_fingertip": [
+    266,
+    159
+   ],
+   "wrist_crease_end_a": [
+    68,
+    133
+   ],
+   "wrist_crease_end_b": [
+    68,
+    202
+   ],
+   "knuckle_edge_index_side": [
+    168,
+    125
+   ],
+   "knuckle_edge_little_side": [
+    190,
+    213
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    265.8256880733945,
+    161.14678899082568
+   ],
+   "wrist_crease_end_a": [
+    84.08256880733946,
+    136.92660550458717
+   ],
+   "wrist_crease_end_b": [
+    77.4770642201835,
+    205.18348623853214
+   ],
+   "knuckle_edge_index_side": [
+    147.75229357798165,
+    128.11926605504587
+   ],
+   "knuckle_edge_little_side": [
+    174.3883486238532,
+    219.9235779816514
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 185.31094985369538,
+   "hand_breadth": 95.5903296192883,
+   "wrist_width": 68.57575707477771
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.1538541312928525,
+   "wrist_crease_end_a": 16.554976600148436,
+   "wrist_crease_end_b": 9.997466222218792,
+   "knuckle_edge_index_side": 20.486567210599357,
+   "knuckle_edge_little_side": 17.078044113959713
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.4862404128621396,
+   "wrist_crease_end_a": 16.554976600148436,
+   "wrist_crease_end_b": 9.997466222218792,
+   "knuckle_edge_index_side": 18.725800470227032,
+   "knuckle_edge_little_side": 15.611838425221887
+  },
+  "landmarks": {
+   "hand_length": 12.871415658476252,
+   "hand_breadth": -4.882005855699759,
+   "wrist_width": 0.4242429252222877
+  },
+  "snapped": {
+   "hand_length": 12.88599204445245,
+   "hand_breadth": 4.7385739374081055,
+   "wrist_width": 0.4242429252222877
+  },
+  "direct": {
+   "hand_length": 12.689050146304623,
+   "hand_breadth": -4.590329619288298,
+   "wrist_width": 0.4242429252222877
+  }
+ },
+ {
+  "id": "P538",
+  "secs": 13.739802837371826,
+  "_claude": {
+   "middle_fingertip": [
+    240.5,
+    121.0
+   ],
+   "wrist_crease_end_a": [
+    48,
+    107
+   ],
+   "wrist_crease_end_b": [
+    50,
+    173
+   ],
+   "knuckle_edge_index_side": [
+    137,
+    87
+   ],
+   "knuckle_edge_little_side": [
+    158,
+    168
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    240.52968992248063,
+    119.03100775193798
+   ],
+   "wrist_crease_end_a": [
+    50.89147286821705,
+    106.47286821705427
+   ],
+   "wrist_crease_end_b": [
+    53.21705426356589,
+    172.67441860465115
+   ],
+   "knuckle_edge_index_side": [
+    114.76744186046511,
+    86.62790697674417
+   ],
+   "knuckle_edge_little_side": [
+    140.34883720930233,
+    171.97674418604652
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 189.59163014255924,
+   "hand_breadth": 89.10012233983466,
+   "wrist_width": 66.24238524198779
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.9692160786529351,
+   "wrist_crease_end_a": 2.9391296780215197,
+   "wrist_crease_end_b": 3.2334874949077483,
+   "knuckle_edge_index_side": 22.23567167066816,
+   "knuckle_edge_little_side": 18.09359119094285
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.9737510231475859,
+   "wrist_crease_end_a": 2.9391296780215197,
+   "wrist_crease_end_b": 3.2334874949077483,
+   "knuckle_edge_index_side": 17.709215372682056,
+   "knuckle_edge_little_side": 17.69971330192934
+  },
+  "landmarks": {
+   "hand_length": 2.848620324955988,
+   "hand_breadth": -5.422168253946538,
+   "wrist_width": -0.212089165111081
+  },
+  "snapped": {
+   "hand_length": 3.0144733721297996,
+   "hand_breadth": 4.0335927631767134,
+   "wrist_width": -0.212089165111081
+  },
+  "direct": {
+   "hand_length": 2.4083698574407606,
+   "hand_breadth": -5.100122339834655,
+   "wrist_width": -0.24238524198779032
+  }
+ },
+ {
+  "id": "P344",
+  "secs": 11.233807802200317,
+  "_claude": {
+   "middle_fingertip": [
+    269.3,
+    115.0
+   ],
+   "wrist_crease_end_a": [
+    67.7,
+    87.7
+   ],
+   "wrist_crease_end_b": [
+    63.3,
+    154.0
+   ],
+   "knuckle_edge_index_side": [
+    157,
+    75
+   ],
+   "knuckle_edge_little_side": [
+    173,
+    158
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    269.9163179916318,
+    111.75732217573221
+   ],
+   "wrist_crease_end_a": [
+    67.90794979079497,
+    86.06694560669456
+   ],
+   "wrist_crease_end_b": [
+    70.5857740585774,
+    158.03347280334728
+   ],
+   "knuckle_edge_index_side": [
+    131.5062761506276,
+    77.78242677824268
+   ],
+   "knuckle_edge_little_side": [
+    158.20083682008368,
+    158.95397489539747
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 200.93325787833507,
+   "hand_breadth": 85.4483457597094,
+   "wrist_width": 72.01632995061385
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.300728304299991,
+   "wrist_crease_end_a": 1.6462411023255008,
+   "wrist_crease_end_b": 8.327749184982794,
+   "knuckle_edge_index_side": 25.645113657075907,
+   "knuckle_edge_little_side": 14.829878587730903
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.294666991337585,
+   "wrist_crease_end_a": 0.9637468790381094,
+   "wrist_crease_end_b": 8.298602251495177,
+   "knuckle_edge_index_side": 25.22255341623596,
+   "knuckle_edge_little_side": 14.829878587730903
+  },
+  "landmarks": {
+   "hand_length": 2.950685824939427,
+   "hand_breadth": -0.9202439236927518,
+   "wrist_width": -5.570487341764348
+  },
+  "snapped": {
+   "hand_length": 2.974264733700437,
+   "hand_breadth": 0.8431498943944433,
+   "wrist_width": -4.876343520932636
+  },
+  "direct": {
+   "hand_length": 3.06674212166493,
+   "hand_breadth": -0.9483457597093974,
+   "wrist_width": -5.5163299506138515
+  }
+ },
+ {
+  "id": "P532",
+  "secs": 9.902470111846924,
+  "_claude": {
+   "middle_fingertip": [
+    256,
+    81
+   ],
+   "wrist_crease_end_a": [
+    37,
+    79
+   ],
+   "wrist_crease_end_b": [
+    48,
+    162
+   ],
+   "knuckle_edge_index_side": [
+    126,
+    39
+   ],
+   "knuckle_edge_little_side": [
+    147,
+    144
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    265.1878497202238,
+    80.29576338928858
+   ],
+   "wrist_crease_end_a": [
+    34.97202238209433,
+    81.01518784972022
+   ],
+   "wrist_crease_end_b": [
+    49.84012789768186,
+    154.396482813749
+   ],
+   "knuckle_edge_index_side": [
+    110.51159072741807,
+    40.96722621902478
+   ],
+   "knuckle_edge_little_side": [
+    152.9576338928857,
+    145.52358113509192
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 225.9009352966528,
+   "hand_breadth": 112.84368805449128,
+   "wrist_width": 74.87239152197851
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 9.21479960092911,
+   "wrist_crease_end_a": 2.8589640236257536,
+   "wrist_crease_end_b": 7.823013759507351,
+   "knuckle_edge_index_side": 15.612840894335038,
+   "knuckle_edge_little_side": 6.149365908520027
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 6.283550639332471,
+   "wrist_crease_end_a": 2.899038465203979,
+   "wrist_crease_end_b": 6.731793986497606,
+   "knuckle_edge_index_side": 15.185909695607997,
+   "knuckle_edge_little_side": 4.585876356978459
+  },
+  "landmarks": {
+   "hand_length": -8.777698401105368,
+   "hand_breadth": -5.764278269042805,
+   "wrist_width": 8.853351233759398
+  },
+  "snapped": {
+   "hand_length": -2.098877417125891,
+   "hand_breadth": -1.9553558358929877,
+   "wrist_width": 6.663558286134432
+  },
+  "direct": {
+   "hand_length": -8.90093529665279,
+   "hand_breadth": -5.843688054491281,
+   "wrist_width": 9.127608478021486
+  }
+ },
+ {
+  "id": "P469",
+  "secs": 9.224753856658936,
+  "_claude": {
+   "middle_fingertip": [
+    296.7,
+    150.0
+   ],
+   "wrist_crease_end_a": [
+    81.7,
+    106.7
+   ],
+   "wrist_crease_end_b": [
+    86,
+    171
+   ],
+   "knuckle_edge_index_side": [
+    181.7,
+    95.0
+   ],
+   "knuckle_edge_little_side": [
+    186,
+    185
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    297.4008810572687,
+    149.11894273127754
+   ],
+   "wrist_crease_end_a": [
+    91.23348017621146,
+    106.0352422907489
+   ],
+   "wrist_crease_end_b": [
+    88.06167400881058,
+    169.73568281938324
+   ],
+   "knuckle_edge_index_side": [
+    163.12775330396477,
+    92.29074889867842
+   ],
+   "knuckle_edge_little_side": [
+    181.8942731277533,
+    184.27312775330395
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 208.0567864433706,
+   "hand_breadth": 93.87726181590786,
+   "wrist_width": 63.77935777275938
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.125831322715251,
+   "wrist_crease_end_a": 9.556628436965914,
+   "wrist_crease_end_b": 2.418470105626243,
+   "knuckle_edge_index_side": 18.768814263783515,
+   "knuckle_edge_little_side": 4.169572689437799
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.8836428044054493,
+   "wrist_crease_end_a": 9.566878422216197,
+   "wrist_crease_end_b": 2.418470105626243,
+   "knuckle_edge_index_side": 18.922337198672857,
+   "knuckle_edge_little_side": 4.124544341599361
+  },
+  "landmarks": {
+   "hand_length": 5.085055999637291,
+   "hand_breadth": -3.7745981482892432,
+   "wrist_width": 0.6642609958976067
+  },
+  "snapped": {
+   "hand_length": 5.752708200810218,
+   "hand_breadth": -2.7893921515008486,
+   "wrist_width": 1.3649265335232172
+  },
+  "direct": {
+   "hand_length": 4.943213556629388,
+   "hand_breadth": -3.8772618159078576,
+   "wrist_width": 0.7206422272406172
+  }
+ },
+ {
+  "id": "P523",
+  "secs": 9.373722076416016,
+  "_claude": {
+   "middle_fingertip": [
+    281,
+    132
+   ],
+   "wrist_crease_end_a": [
+    72,
+    89
+   ],
+   "wrist_crease_end_b": [
+    68,
+    167
+   ],
+   "knuckle_edge_index_side": [
+    165,
+    75
+   ],
+   "knuckle_edge_little_side": [
+    166,
+    171
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    289.61772371850566,
+    137.22849695916594
+   ],
+   "wrist_crease_end_a": [
+    77.80191138140746,
+    91.52910512597741
+   ],
+   "wrist_crease_end_b": [
+    74.15291051259774,
+    167.98436142484795
+   ],
+   "knuckle_edge_index_side": [
+    156.86359687228497,
+    75.7167680278019
+   ],
+   "knuckle_edge_little_side": [
+    172.32841007819286,
+    178.06255430060818
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 213.770929954593,
+   "hand_breadth": 103.5075862692806,
+   "wrist_width": 76.54228519626623
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 10.079798735118795,
+   "wrist_crease_end_a": 6.329182286516219,
+   "wrist_crease_end_b": 6.231153600318684,
+   "knuckle_edge_index_side": 8.167913580735897,
+   "knuckle_edge_little_side": 9.483061075771479
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 11.46013318461186,
+   "wrist_crease_end_a": 5.825987290755194,
+   "wrist_crease_end_b": 6.231153600318684,
+   "knuckle_edge_index_side": 8.167913580735897,
+   "knuckle_edge_little_side": 4.66960093792516
+  },
+  "landmarks": {
+   "hand_length": -2.733018668492548,
+   "hand_breadth": -7.502378077224677,
+   "wrist_width": 1.5602115628003048
+  },
+  "snapped": {
+   "hand_length": -1.7706679002476164,
+   "hand_breadth": -0.13985006068942596,
+   "wrist_width": -0.43709483450444964
+  },
+  "direct": {
+   "hand_length": -2.7709299545929866,
+   "hand_breadth": -7.507586269280594,
+   "wrist_width": 1.457714803733765
+  }
+ },
+ {
+  "id": "P463",
+  "secs": 11.760220050811768,
+  "_claude": {
+   "middle_fingertip": [
+    98,
+    144
+   ],
+   "wrist_crease_end_a": [
+    276,
+    178
+   ],
+   "wrist_crease_end_b": [
+    288,
+    122
+   ],
+   "knuckle_edge_index_side": [
+    194,
+    184
+   ],
+   "knuckle_edge_little_side": [
+    215,
+    102
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    99.09716251074808,
+    147.24849527085124
+   ],
+   "wrist_crease_end_a": [
+    279.8366294067068,
+    180.26655202063628
+   ],
+   "wrist_crease_end_b": [
+    282.58813413585557,
+    116.29406706792777
+   ],
+   "knuckle_edge_index_side": [
+    218.44368013757526,
+    185.94153052450557
+   ],
+   "knuckle_edge_little_side": [
+    201.93465176268273,
+    105.97592433361996
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 182.11814222368648,
+   "hand_breadth": 81.65198216429782,
+   "wrist_width": 64.0316297566995
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.4287734103807264,
+   "wrist_crease_end_a": 4.456117510418415,
+   "wrist_crease_end_b": 7.864220416341225,
+   "knuckle_edge_index_side": 24.52066555878282,
+   "knuckle_edge_little_side": 13.65691395846956
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.592607876024889,
+   "wrist_crease_end_a": 4.212891132135974,
+   "wrist_crease_end_b": 7.1191640397694504,
+   "knuckle_edge_index_side": 30.460933439808585,
+   "knuckle_edge_little_side": 13.477926801576663
+  },
+  "landmarks": {
+   "hand_length": 1.9796578718062392,
+   "hand_breadth": 2.9943408509401195,
+   "wrist_width": -6.760345503594088
+  },
+  "snapped": {
+   "hand_length": 0.7881786682450809,
+   "hand_breadth": 1.4115811806222922,
+   "wrist_width": -2.96518143103453
+  },
+  "direct": {
+   "hand_length": 1.8818577763135238,
+   "hand_breadth": 3.34801783570218,
+   "wrist_width": -7.031629756699502
+  }
+ },
+ {
+  "id": "P511",
+  "secs": 10.11539888381958,
+  "_claude": {
+   "middle_fingertip": [
+    272.6,
+    139.4
+   ],
+   "wrist_crease_end_a": [
+    109.7,
+    109.0
+   ],
+   "wrist_crease_end_b": [
+    114.5,
+    164.5
+   ],
+   "knuckle_edge_index_side": [
+    190,
+    94
+   ],
+   "knuckle_edge_little_side": [
+    200,
+    168
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    282.3849372384937,
+    142.8870292887029
+   ],
+   "wrist_crease_end_a": [
+    112.67782426778241,
+    111.17154811715481
+   ],
+   "wrist_crease_end_b": [
+    118.28451882845188,
+    170.1673640167364
+   ],
+   "knuckle_edge_index_side": [
+    175.43933054393304,
+    93.84937238493723
+   ],
+   "knuckle_edge_little_side": [
+    195.35564853556482,
+    177.19665271966528
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 166.91849697568566,
+   "hand_breadth": 85.69380877017629,
+   "wrist_width": 59.26163444889083
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 10.387702826974413,
+   "wrist_crease_end_a": 3.6855201254249663,
+   "wrist_crease_end_b": 6.814807235799508,
+   "knuckle_edge_index_side": 14.56144854357769,
+   "knuckle_edge_little_side": 10.30283561799022
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 11.721591768299492,
+   "wrist_crease_end_a": 3.051591793937687,
+   "wrist_crease_end_b": 2.665304443648108,
+   "knuckle_edge_index_side": 14.568710073593126,
+   "knuckle_edge_little_side": 6.818230247308473
+  },
+  "landmarks": {
+   "hand_length": -6.396621519410189,
+   "hand_breadth": -11.021189959798406,
+   "wrist_width": -3.5544535832250475
+  },
+  "snapped": {
+   "hand_length": -6.859827176834159,
+   "hand_breadth": -3.4799953863469852,
+   "wrist_width": -0.9521155004378414
+  },
+  "direct": {
+   "hand_length": -6.318496975685662,
+   "hand_breadth": -10.993808770176287,
+   "wrist_width": -3.5616344488908283
+  }
+ },
+ {
+  "id": "P094",
+  "secs": 9.750559091567993,
+  "_claude": {
+   "middle_fingertip": [
+    120.7,
+    174.0
+   ],
+   "wrist_crease_end_a": [
+    294.0,
+    141.7
+   ],
+   "wrist_crease_end_b": [
+    294.0,
+    196.7
+   ],
+   "knuckle_edge_index_side": [
+    212.3,
+    134.0
+   ],
+   "knuckle_edge_little_side": [
+    212.3,
+    211.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    261.4700374531835,
+    109.97191011235957
+   ],
+   "wrist_crease_end_a": [
+    92.36891385767791,
+    90.02808988764046
+   ],
+   "wrist_crease_end_b": [
+    89.18539325842697,
+    142.0880149812734
+   ],
+   "knuckle_edge_index_side": [
+    145.17790262172286,
+    76.26404494382022
+   ],
+   "knuckle_edge_little_side": [
+    167.8370786516854,
+    149.20411985018728
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 170.80135169489006,
+   "hand_breadth": 76.37861471448187,
+   "wrist_width": 52.157172125801914
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 154.6473399035058,
+   "wrist_crease_end_a": 208.14677800435027,
+   "wrist_crease_end_b": 211.9704980472302,
+   "knuckle_edge_index_side": 88.53709088686013,
+   "knuckle_edge_little_side": 76.69867280811425
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 151.1711731677318,
+   "wrist_crease_end_a": 208.13850559350112,
+   "wrist_crease_end_b": 212.93553072382733,
+   "knuckle_edge_index_side": 92.12810109853285,
+   "knuckle_edge_little_side": 71.5407275537206
+  },
+  "landmarks": {
+   "hand_length": 2.56510988289034,
+   "hand_breadth": 1.3213852855181187,
+   "wrist_width": 2.842827874198086
+  },
+  "snapped": {
+   "hand_length": -1.7540210445659739,
+   "hand_breadth": -8.6717301145963,
+   "wrist_width": 6.509494540864772
+  },
+  "direct": {
+   "hand_length": 2.598648305109947,
+   "hand_breadth": 1.321385285518133,
+   "wrist_width": 2.842827874198086
+  }
+ },
+ {
+  "id": "P516",
+  "secs": 8.12850308418274,
+  "_claude": {
+   "middle_fingertip": [
+    255,
+    135
+   ],
+   "wrist_crease_end_a": [
+    58,
+    83
+   ],
+   "wrist_crease_end_b": [
+    56,
+    143
+   ],
+   "knuckle_edge_index_side": [
+    165,
+    92
+   ],
+   "knuckle_edge_little_side": [
+    170,
+    163
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    255.3354890864996,
+    136.33791430881163
+   ],
+   "wrist_crease_end_a": [
+    69.32093775262732,
+    82.17461600646725
+   ],
+   "wrist_crease_end_b": [
+    59.5392077607114,
+    137.63136620856912
+   ],
+   "knuckle_edge_index_side": [
+    143.1285367825384,
+    85.24656426839127
+   ],
+   "knuckle_edge_little_side": [
+    143.9369442198868,
+    164.1471301535974
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 192.7269652869678,
+   "hand_breadth": 78.90470720806532,
+   "wrist_width": 56.31281723207491
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.3793359361965607,
+   "wrist_crease_end_a": 11.350986315542913,
+   "wrist_crease_end_b": 6.430258187660376,
+   "knuckle_edge_index_side": 22.890386572833272,
+   "knuckle_edge_little_side": 26.088288257119974
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.3379160455703585,
+   "wrist_crease_end_a": 11.418837365137659,
+   "wrist_crease_end_b": 6.1546927036853,
+   "knuckle_edge_index_side": 22.615546113028717,
+   "knuckle_edge_little_side": 25.7425888840458
+  },
+  "landmarks": {
+   "hand_length": 6.491507752055355,
+   "hand_breadth": -7.728868610968334,
+   "wrist_width": 3.7205068471396245
+  },
+  "snapped": {
+   "hand_length": 6.804499789484623,
+   "hand_breadth": -6.420992562023002,
+   "wrist_width": 2.721071340506839
+  },
+  "direct": {
+   "hand_length": 6.273034713032189,
+   "hand_breadth": -7.904707208065318,
+   "wrist_width": 3.687182767925087
+  }
+ },
+ {
+  "id": "P005",
+  "secs": 8.87617015838623,
+  "_claude": {
+   "middle_fingertip": [
+    252,
+    122
+   ],
+   "wrist_crease_end_a": [
+    65,
+    97
+   ],
+   "wrist_crease_end_b": [
+    68,
+    163
+   ],
+   "knuckle_edge_index_side": [
+    147,
+    80
+   ],
+   "knuckle_edge_little_side": [
+    150,
+    165
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    252.24899598393577,
+    119.87951807228917
+   ],
+   "wrist_crease_end_a": [
+    66.94779116465864,
+    96.90763052208837
+   ],
+   "wrist_crease_end_b": [
+    66.30522088353415,
+    162.6104417670683
+   ],
+   "knuckle_edge_index_side": [
+    122.77108433734941,
+    81.0843373493976
+   ],
+   "knuckle_edge_little_side": [
+    154.65863453815263,
+    162.12851405622493
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 185.8852163466244,
+   "hand_breadth": 87.09175871399198,
+   "wrist_width": 65.70595332281273
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.135050960929122,
+   "wrist_crease_end_a": 1.9499801387634506,
+   "wrist_crease_end_b": 1.7389743731445984,
+   "knuckle_edge_index_side": 24.253167662701998,
+   "knuckle_edge_little_side": 5.472504662891238
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.135050960929122,
+   "wrist_crease_end_a": 1.9499801387634506,
+   "wrist_crease_end_b": 1.4160827084793475,
+   "knuckle_edge_index_side": 24.253167662701998,
+   "knuckle_edge_little_side": 5.020491549421849
+  },
+  "landmarks": {
+   "hand_length": -0.21278974536514283,
+   "hand_breadth": -2.0388340141323056,
+   "wrist_width": 0.3621933138229849
+  },
+  "snapped": {
+   "hand_length": -0.04627771666150693,
+   "hand_breadth": -3.0382043572605824,
+   "wrist_width": 0.34789676263733327
+  },
+  "direct": {
+   "hand_length": 0.11478365337561058,
+   "hand_breadth": -2.091758713991979,
+   "wrist_width": 0.29404667718726785
+  }
+ },
+ {
+  "id": "P132",
+  "secs": 9.210158824920654,
+  "_claude": {
+   "middle_fingertip": [
+    112.7,
+    133.7
+   ],
+   "wrist_crease_end_a": [
+    255.0,
+    196.7
+   ],
+   "wrist_crease_end_b": [
+    280.0,
+    146.7
+   ],
+   "knuckle_edge_index_side": [
+    208,
+    192
+   ],
+   "knuckle_edge_little_side": [
+    206.7,
+    113.3
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    118.13268518518517,
+    133.81175925925922
+   ],
+   "wrist_crease_end_a": [
+    261.43518518518516,
+    199.02777777777774
+   ],
+   "wrist_crease_end_b": [
+    283.4104629629629,
+    145.787037037037
+   ],
+   "knuckle_edge_index_side": [
+    216.62037037037032,
+    191.43518518518513
+   ],
+   "knuckle_edge_little_side": [
+    218.44138888888884,
+    116.83638888888889
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 159.04424231743906,
+   "hand_breadth": 74.62101927272965,
+   "wrist_width": 57.597650195413905
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.433834599374602,
+   "wrist_crease_end_a": 6.843256370350487,
+   "wrist_crease_end_b": 3.5305465573313137,
+   "knuckle_edge_index_side": 8.63885415419157,
+   "knuckle_edge_little_side": 12.262392075511993
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.467943882778275,
+   "wrist_crease_end_a": 7.175836319631662,
+   "wrist_crease_end_b": 1.3340298110214839,
+   "knuckle_edge_index_side": 8.63885415419157,
+   "knuckle_edge_little_side": 12.111531089812932
+  },
+  "landmarks": {
+   "hand_length": 0.3516171018068519,
+   "hand_breadth": 4.089716970809576,
+   "wrist_width": -1.6959507579191637
+  },
+  "snapped": {
+   "hand_length": 1.153985582317091,
+   "hand_breadth": 3.390375906293883,
+   "wrist_width": 2.343988087168917
+  },
+  "direct": {
+   "hand_length": -0.04424231743905693,
+   "hand_breadth": 4.378980727270346,
+   "wrist_width": -1.5976501954139053
+  }
+ },
+ {
+  "id": "P082",
+  "secs": 9.532151222229004,
+  "_claude": {
+   "middle_fingertip": [
+    74.0,
+    131.5
+   ],
+   "wrist_crease_end_a": [
+    266.5,
+    88.5
+   ],
+   "wrist_crease_end_b": [
+    270,
+    149
+   ],
+   "knuckle_edge_index_side": [
+    173,
+    100
+   ],
+   "knuckle_edge_little_side": [
+    191.5,
+    181.5
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    235.1462865716429,
+    100.11252813203299
+   ],
+   "wrist_crease_end_a": [
+    40.92273068267066,
+    82.3330832708177
+   ],
+   "wrist_crease_end_b": [
+    54.87621905476368,
+    140.84771192798198
+   ],
+   "knuckle_edge_index_side": [
+    95.83645911477868,
+    54.65116279069767
+   ],
+   "knuckle_edge_little_side": [
+    133.42085521380343,
+    133.42085521380343
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 187.59826753043546,
+   "hand_breadth": 87.27686563207385,
+   "wrist_width": 60.15531235590059
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 164.17459933282151,
+   "wrist_crease_end_a": 225.66155032394775,
+   "wrist_crease_end_b": 215.27819427193083,
+   "knuckle_edge_index_side": 89.5026763744025,
+   "knuckle_edge_little_side": 75.39755448599136
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 163.81558108630654,
+   "wrist_crease_end_a": 225.54095282113877,
+   "wrist_crease_end_b": 215.29107482385092,
+   "knuckle_edge_index_side": 89.3342466871054,
+   "knuckle_edge_little_side": 75.37581471991038
+  },
+  "landmarks": {
+   "hand_length": 7.0697190518477555,
+   "hand_breadth": -3.7035445301815315,
+   "wrist_width": 0.44584274860216055
+  },
+  "snapped": {
+   "hand_length": 6.58585185686718,
+   "hand_breadth": -3.2523982959990008,
+   "wrist_width": -0.7087911045364308
+  },
+  "direct": {
+   "hand_length": 6.401732469564536,
+   "hand_breadth": -3.27686563207385,
+   "wrist_width": 0.3446876440994089
+  }
+ },
+ {
+  "id": "P071",
+  "secs": 9.021781206130981,
+  "_claude": {
+   "middle_fingertip": [
+    63.3,
+    150.7
+   ],
+   "wrist_crease_end_a": [
+    245,
+    206
+   ],
+   "wrist_crease_end_b": [
+    249.7,
+    146.0
+   ],
+   "knuckle_edge_index_side": [
+    156,
+    202
+   ],
+   "knuckle_edge_little_side": [
+    159,
+    120
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    67.39262222222222,
+    153.61484444444443
+   ],
+   "wrist_crease_end_a": [
+    246.17777777777778,
+    208.4888888888889
+   ],
+   "wrist_crease_end_b": [
+    254.7111111111111,
+    146.53333333333333
+   ],
+   "knuckle_edge_index_side": [
+    178.62222222222223,
+    210.62222222222223
+   ],
+   "knuckle_edge_little_side": [
+    176.07404444444444,
+    125.43706666666667
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 184.60498687597936,
+   "hand_breadth": 85.22325936627489,
+   "wrist_width": 62.54045604227164
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.024527319971078,
+   "wrist_crease_end_a": 2.753493852374075,
+   "wrist_crease_end_b": 5.039412566197152,
+   "knuckle_edge_index_side": 24.209660351210804,
+   "knuckle_edge_little_side": 17.918836112556022
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.2828818730681522,
+   "wrist_crease_end_a": 1.4492228653938044,
+   "wrist_crease_end_b": 3.724460355309423,
+   "knuckle_edge_index_side": 30.803503087621966,
+   "knuckle_edge_little_side": 18.39794852288874
+  },
+  "landmarks": {
+   "hand_length": 1.1757777365068307,
+   "hand_breadth": -3.168399668631139,
+   "wrist_width": -2.3566542348085378
+  },
+  "snapped": {
+   "hand_length": -1.668370651792145,
+   "hand_breadth": -10.59157113072115,
+   "wrist_width": 3.5344173128010254
+  },
+  "direct": {
+   "hand_length": 1.0950131240206247,
+   "hand_breadth": -3.2232593662748883,
+   "wrist_width": -2.34045604227164
+  }
+ },
+ {
+  "id": "P117",
+  "secs": 9.543930053710938,
+  "_claude": {
+   "middle_fingertip": [
+    127.3,
+    163.3
+   ],
+   "wrist_crease_end_a": [
+    320.0,
+    172.7
+   ],
+   "wrist_crease_end_b": [
+    317.3,
+    108.3
+   ],
+   "knuckle_edge_index_side": [
+    236.7,
+    200.0
+   ],
+   "knuckle_edge_little_side": [
+    223.3,
+    111.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    130.33154121863797,
+    167.96594982078852
+   ],
+   "wrist_crease_end_a": [
+    320.56451612903226,
+    176.65770609318994
+   ],
+   "wrist_crease_end_b": [
+    314.56093189964156,
+    109.45340501792113
+   ],
+   "knuckle_edge_index_side": [
+    259.18458781362006,
+    200.22401433691755
+   ],
+   "knuckle_edge_little_side": [
+    227.6433691756272,
+    115.18817204301075
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 188.88103015794306,
+   "hand_breadth": 90.69698422662054,
+   "wrist_width": 67.47192828587876
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.564290600823912,
+   "wrist_crease_end_a": 3.9977638724680156,
+   "wrist_crease_end_b": 2.9720089491397736,
+   "knuckle_edge_index_side": 22.485703715284,
+   "knuckle_edge_little_side": 5.57065525745673
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.632616929516006,
+   "wrist_crease_end_a": 0.5645872402158895,
+   "wrist_crease_end_b": 2.908691037184983,
+   "knuckle_edge_index_side": 22.48570371528403,
+   "knuckle_edge_little_side": 3.674655909711567
+  },
+  "landmarks": {
+   "hand_length": 3.822531044230857,
+   "hand_breadth": -1.3860106567394581,
+   "wrist_width": -3.0153537569759834
+  },
+  "snapped": {
+   "hand_length": 0.6010856794683832,
+   "hand_breadth": -5.412747048164704,
+   "wrist_width": -1.0850152515899794
+  },
+  "direct": {
+   "hand_length": 3.9189698420569528,
+   "hand_breadth": -2.1969842266205433,
+   "wrist_width": -2.971928285878761
+  }
+ },
+ {
+  "id": "P366",
+  "secs": 6.781776189804077,
+  "_claude": {
+   "middle_fingertip": [
+    254,
+    124
+   ],
+   "wrist_crease_end_a": [
+    89,
+    155
+   ],
+   "wrist_crease_end_b": [
+    90,
+    104
+   ],
+   "knuckle_edge_index_side": [
+    173,
+    162
+   ],
+   "knuckle_edge_little_side": [
+    182,
+    91
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    254.32142857142856,
+    129.10714285714286
+   ],
+   "wrist_crease_end_a": [
+    90.39285714285712,
+    157.89285714285714
+   ],
+   "wrist_crease_end_b": [
+    91.17857142857143,
+    105.25
+   ],
+   "knuckle_edge_index_side": [
+    150.75,
+    166.53571428571428
+   ],
+   "knuckle_edge_little_side": [
+    166.75,
+    93.67857142857143
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 163.554280136658,
+   "hand_breadth": 74.59331917340936,
+   "wrist_width": 52.64872035578871
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.117247745594887,
+   "wrist_crease_end_a": 3.210712299379638,
+   "wrist_crease_end_b": 1.7180019244008147,
+   "knuckle_edge_index_side": 22.707602341102252,
+   "knuckle_edge_little_side": 15.483450677996787
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 5.1489437086836345,
+   "wrist_crease_end_a": 1.460845746403275,
+   "wrist_crease_end_b": 0.5696898149526356,
+   "knuckle_edge_index_side": 21.600822242265465,
+   "knuckle_edge_little_side": 15.281977365496472
+  },
+  "landmarks": {
+   "hand_length": 1.0376394705936605,
+   "hand_breadth": -3.025169833077797,
+   "wrist_width": -1.638917376361313
+  },
+  "snapped": {
+   "hand_length": 0.45833794161328,
+   "hand_breadth": -2.9382813571857014,
+   "wrist_width": 0.7106482894850359
+  },
+  "direct": {
+   "hand_length": 1.445719863341992,
+   "hand_breadth": -2.5933191734093555,
+   "wrist_width": -1.6487203557887113
+  }
+ },
+ {
+  "id": "P059",
+  "secs": 13.813920021057129,
+  "_claude": {
+   "middle_fingertip": [
+    217.7,
+    90.0
+   ],
+   "wrist_crease_end_a": [
+    30.0,
+    75.7
+   ],
+   "wrist_crease_end_b": [
+    31.7,
+    136.7
+   ],
+   "knuckle_edge_index_side": [
+    116.7,
+    55.0
+   ],
+   "knuckle_edge_little_side": [
+    138.3,
+    131.7
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    219.67272727272726,
+    93.78181818181817
+   ],
+   "wrist_crease_end_a": [
+    31.599999999999998,
+    77.63636363636364
+   ],
+   "wrist_crease_end_b": [
+    34.21818181818182,
+    137.85454545454544
+   ],
+   "knuckle_edge_index_side": [
+    96.61818181818181,
+    56.25454545454545
+   ],
+   "knuckle_edge_little_side": [
+    122.36363636363636,
+    136.3272727272727
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 187.28491399006077,
+   "hand_breadth": 84.10986911560751,
+   "wrist_width": 60.275071941231715
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.2654192821916626,
+   "wrist_crease_end_a": 2.5118726345560205,
+   "wrist_crease_end_b": 2.770237332076995,
+   "knuckle_edge_index_side": 20.120966820337546,
+   "knuckle_edge_little_side": 16.594557506694045
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 4.442126576492302,
+   "wrist_crease_end_a": 1.6284432334455616,
+   "wrist_crease_end_b": 3.064635810958757,
+   "knuckle_edge_index_side": 19.383489608981346,
+   "knuckle_edge_little_side": 16.02475816343295
+  },
+  "landmarks": {
+   "hand_length": 0.2660457515518715,
+   "hand_breadth": -4.426432944719409,
+   "wrist_width": 0.748611985584752
+  },
+  "snapped": {
+   "hand_length": 0.2144934164101926,
+   "hand_breadth": -2.0137195239379935,
+   "wrist_width": 3.1292742119391264
+  },
+  "direct": {
+   "hand_length": 0.31508600993922187,
+   "hand_breadth": -4.409869115607506,
+   "wrist_width": 0.7249280587682847
+  }
+ },
+ {
+  "id": "P096",
+  "secs": 13.84030795097351,
+  "_claude": {
+   "middle_fingertip": [
+    228,
+    110
+   ],
+   "wrist_crease_end_a": [
+    12.5,
+    62.0
+   ],
+   "wrist_crease_end_b": [
+    14,
+    137
+   ],
+   "knuckle_edge_index_side": [
+    106,
+    52
+   ],
+   "knuckle_edge_little_side": [
+    139,
+    153
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    232.8742937853107,
+    108.79237288135592
+   ],
+   "wrist_crease_end_a": [
+    22.84604519774011,
+    69.10310734463276
+   ],
+   "wrist_crease_end_b": [
+    24.470338983050848,
+    142.33757062146893
+   ],
+   "knuckle_edge_index_side": [
+    91.34887005649716,
+    55.755649717514125
+   ],
+   "knuckle_edge_little_side": [
+    123.4816384180791,
+    157.4505649717514
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 209.2386546522641,
+   "hand_breadth": 106.65069428346717,
+   "wrist_width": 73.25247396332266
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 5.021663386090619,
+   "wrist_crease_end_a": 12.54969263301126,
+   "wrist_crease_end_b": 11.75234693834225,
+   "knuckle_edge_index_side": 15.124831021273241,
+   "knuckle_edge_little_side": 16.14394854906999
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.9594232609812114,
+   "wrist_crease_end_a": 10.721015401867831,
+   "wrist_crease_end_b": 12.05026952640372,
+   "knuckle_edge_index_side": 14.755945057908452,
+   "knuckle_edge_little_side": 15.710659275409592
+  },
+  "landmarks": {
+   "hand_length": 5.767885945923268,
+   "hand_breadth": -0.39628261035122136,
+   "wrist_width": 1.762524536977267
+  },
+  "snapped": {
+   "hand_length": 10.176730202834676,
+   "hand_breadth": -0.39628261035122136,
+   "wrist_width": -3.2397767021988244
+  },
+  "direct": {
+   "hand_length": 5.761345347735897,
+   "hand_breadth": -0.6506942834671747,
+   "wrist_width": 1.7475260366773426
+  }
+ },
+ {
+  "id": "P145",
+  "secs": 11.694681167602539,
+  "_claude": {
+   "middle_fingertip": [
+    235,
+    132
+   ],
+   "wrist_crease_end_a": [
+    57,
+    92
+   ],
+   "wrist_crease_end_b": [
+    57,
+    152
+   ],
+   "knuckle_edge_index_side": [
+    140,
+    74
+   ],
+   "knuckle_edge_little_side": [
+    150,
+    152
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    234.5296167247387,
+    133.34494773519165
+   ],
+   "wrist_crease_end_a": [
+    57.66550522648084,
+    91.67247386759583
+   ],
+   "wrist_crease_end_b": [
+    57.31707317073171,
+    151.11498257839722
+   ],
+   "knuckle_edge_index_side": [
+    117.24738675958189,
+    74.94773519163763
+   ],
+   "knuckle_edge_little_side": [
+    137.10801393728224,
+    156.62020905923345
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 177.44126087547625,
+   "hand_breadth": 84.05258770284667,
+   "wrist_width": 59.44352989797269
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 1.424831511457654,
+   "wrist_crease_end_a": 0.7417348406815936,
+   "wrist_crease_end_b": 0.9401017137194769,
+   "knuckle_edge_index_side": 22.772343121899382,
+   "knuckle_edge_little_side": 13.694876282476299
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 1.424831511457654,
+   "wrist_crease_end_a": 0.7417348406815936,
+   "wrist_crease_end_b": 0.9401017137194769,
+   "knuckle_edge_index_side": 22.477330911661006,
+   "knuckle_edge_little_side": 11.225415531402371
+  },
+  "landmarks": {
+   "hand_length": 0.8394167090561666,
+   "hand_breadth": -5.414174697496662,
+   "wrist_width": 0.556470102027312
+  },
+  "snapped": {
+   "hand_length": 0.8394167090561666,
+   "hand_breadth": -0.26979975952531277,
+   "wrist_width": 0.556470102027312
+  },
+  "direct": {
+   "hand_length": 0.5587391245237541,
+   "hand_breadth": -5.052587702846665,
+   "wrist_width": 0.556470102027312
+  }
+ },
+ {
+  "id": "P356",
+  "secs": 9.786481857299805,
+  "_claude": {
+   "middle_fingertip": [
+    309,
+    162
+   ],
+   "wrist_crease_end_a": [
+    103,
+    110
+   ],
+   "wrist_crease_end_b": [
+    103,
+    175
+   ],
+   "knuckle_edge_index_side": [
+    198,
+    108
+   ],
+   "knuckle_edge_little_side": [
+    212,
+    193
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    309.83685220729365,
+    161.75623800383877
+   ],
+   "wrist_crease_end_a": [
+    108.10940499040306,
+    110.50863723608445
+   ],
+   "wrist_crease_end_b": [
+    103.69481765834934,
+    177.30326295585414
+   ],
+   "knuckle_edge_index_side": [
+    179.12667946257196,
+    101.10364683301344
+   ],
+   "knuckle_edge_little_side": [
+    197.936660268714,
+    193.04222648752398
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 204.7144628925287,
+   "hand_breadth": 93.84304879327084,
+   "wrist_width": 66.94035110720922
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 0.8716315320275836,
+   "wrist_crease_end_a": 5.13465979339307,
+   "wrist_crease_end_b": 2.4057829956511023,
+   "knuckle_edge_index_side": 20.09382778646987,
+   "knuckle_edge_little_side": 14.063403125624173
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 0.5594203850475824,
+   "wrist_crease_end_a": 5.13465979339307,
+   "wrist_crease_end_b": 1.7217361340943382,
+   "knuckle_edge_index_side": 20.627341798649528,
+   "knuckle_edge_little_side": 13.163952705422801
+  },
+  "landmarks": {
+   "hand_length": 2.2064157060312937,
+   "hand_breadth": -7.69782257614375,
+   "wrist_width": -1.9403511072092243
+  },
+  "snapped": {
+   "hand_length": 2.9445792360956204,
+   "hand_breadth": -1.478433153826856,
+   "wrist_width": 0.0671111637945927
+  },
+  "direct": {
+   "hand_length": 2.285537107471299,
+   "hand_breadth": -7.843048793270839,
+   "wrist_width": -1.9403511072092243
+  }
+ },
+ {
+  "id": "P332",
+  "secs": 12.766481876373291,
+  "_claude": {
+   "middle_fingertip": [
+    288,
+    130
+   ],
+   "wrist_crease_end_a": [
+    94,
+    88
+   ],
+   "wrist_crease_end_b": [
+    84,
+    161
+   ],
+   "knuckle_edge_index_side": [
+    167,
+    81
+   ],
+   "knuckle_edge_little_side": [
+    177,
+    172
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    292.93527803099363,
+    130.6745670009116
+   ],
+   "wrist_crease_end_a": [
+    99.86326344576116,
+    92.11485870556062
+   ],
+   "wrist_crease_end_b": [
+    87.55697356426619,
+    162.67092069279855
+   ],
+   "knuckle_edge_index_side": [
+    166.04375569735643,
+    85.55150410209664
+   ],
+   "knuckle_edge_little_side": [
+    182.99908842297177,
+    176.61804922515952
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 199.25218592041813,
+   "hand_breadth": 92.63152243425112,
+   "wrist_width": 71.62124443064604
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.98116551440797,
+   "wrist_crease_end_a": 7.163094331441343,
+   "wrist_crease_end_b": 3.929890189116087,
+   "knuckle_edge_index_side": 4.650870107597164,
+   "knuckle_edge_little_side": 7.570696173578118
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 4.450681537302702,
+   "wrist_crease_end_a": 7.234800068336276,
+   "wrist_crease_end_b": 4.430381106017366,
+   "knuckle_edge_index_side": 2.716524236892367,
+   "knuckle_edge_little_side": 4.047216320999368
+  },
+  "landmarks": {
+   "hand_length": -0.1761954042335674,
+   "hand_breadth": -1.0837207129645492,
+   "wrist_width": 2.0605036485085435
+  },
+  "snapped": {
+   "hand_length": 3.4200316570727125,
+   "hand_breadth": 2.7111344524867462,
+   "wrist_width": 1.400061440388015
+  },
+  "direct": {
+   "hand_length": -0.25218592041812826,
+   "hand_breadth": -1.6315224342511243,
+   "wrist_width": 2.378755569353956
+  }
+ },
+ {
+  "id": "P047",
+  "secs": 8.819042205810547,
+  "_claude": {
+   "middle_fingertip": [
+    258,
+    105
+   ],
+   "wrist_crease_end_a": [
+    86,
+    87
+   ],
+   "wrist_crease_end_b": [
+    87,
+    144
+   ],
+   "knuckle_edge_index_side": [
+    160,
+    67
+   ],
+   "knuckle_edge_little_side": [
+    168,
+    148
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    258.14229249011856,
+    102.88537549407114
+   ],
+   "wrist_crease_end_a": [
+    91.34387351778656,
+    86.44268774703556
+   ],
+   "wrist_crease_end_b": [
+    91.66007905138339,
+    145.57312252964428
+   ],
+   "knuckle_edge_index_side": [
+    133.95256916996047,
+    66.52173913043478
+   ],
+   "knuckle_edge_little_side": [
+    162.25296442687747,
+    141.77865612648222
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 167.15620170769895,
+   "hand_breadth": 80.40221344868375,
+   "wrist_width": 59.13128024590555
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.119406509808586,
+   "wrist_crease_end_a": 5.372855955765502,
+   "wrist_crease_end_b": 4.918439921196227,
+   "knuckle_edge_index_side": 26.05182117060247,
+   "knuckle_edge_little_side": 8.469565364957818
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.119406509808586,
+   "wrist_crease_end_a": 5.372855955765502,
+   "wrist_crease_end_b": 5.034968790630591,
+   "knuckle_edge_index_side": 24.364977967295047,
+   "knuckle_edge_little_side": 5.748126609413332
+  },
+  "landmarks": {
+   "hand_length": 4.664926213171128,
+   "hand_breadth": 0.9918895318147776,
+   "wrist_width": -2.1225089909486528
+  },
+  "snapped": {
+   "hand_length": 4.654821738929115,
+   "hand_breadth": 2.2886432271167365,
+   "wrist_width": -2.4557907366731655
+  },
+  "direct": {
+   "hand_length": 4.843798292301045,
+   "hand_breadth": 0.597786551316247,
+   "wrist_width": -2.1312802459055504
+  }
+ },
+ {
+  "id": "P385",
+  "secs": 10.418222665786743,
+  "_claude": {
+   "middle_fingertip": [
+    251,
+    123
+   ],
+   "wrist_crease_end_a": [
+    63,
+    74
+   ],
+   "wrist_crease_end_b": [
+    62,
+    138
+   ],
+   "knuckle_edge_index_side": [
+    152,
+    66
+   ],
+   "knuckle_edge_little_side": [
+    168,
+    146
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    255.78577013291633,
+    127.01329163408913
+   ],
+   "wrist_crease_end_a": [
+    74.47224394057858,
+    76.73964034401877
+   ],
+   "wrist_crease_end_b": [
+    70.01563721657546,
+    104.18295543393276
+   ],
+   "knuckle_edge_index_side": [
+    137.33385457388584,
+    69.4683346364347
+   ],
+   "knuckle_edge_little_side": [
+    151.87646598905394,
+    153.51837372947617
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 187.1460698035012,
+   "hand_breadth": 85.29886645386547,
+   "wrist_width": 27.802821558552846
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 6.245807033951957,
+   "wrist_crease_end_a": 11.79482980999375,
+   "wrist_crease_end_b": 34.75403491928854,
+   "knuckle_edge_index_side": 15.070672407368617,
+   "knuckle_edge_little_side": 17.790286465883895
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 7.8170057822608365,
+   "wrist_crease_end_a": 11.808447904816624,
+   "wrist_crease_end_b": 36.052732302259955,
+   "knuckle_edge_index_side": 15.258889424461428,
+   "knuckle_edge_little_side": 14.133043701968841
+  },
+  "landmarks": {
+   "hand_length": 2.118956020077718,
+   "hand_breadth": -3.71455423638092,
+   "wrist_width": 36.204990464668185
+  },
+  "snapped": {
+   "hand_length": 3.2220677032196647,
+   "hand_breadth": 2.109498261545042,
+   "wrist_width": 34.534076735225696
+  },
+  "direct": {
+   "hand_length": 2.853930196498794,
+   "hand_breadth": -3.2988664538654717,
+   "wrist_width": 36.19717844144715
+  }
+ },
+ {
+  "id": "P255",
+  "secs": 12.032121181488037,
+  "_claude": {
+   "middle_fingertip": [
+    242.5,
+    125.0
+   ],
+   "wrist_crease_end_a": [
+    31,
+    77
+   ],
+   "wrist_crease_end_b": [
+    31,
+    140
+   ],
+   "knuckle_edge_index_side": [
+    132,
+    66
+   ],
+   "knuckle_edge_little_side": [
+    148,
+    161
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    245.21513353115725,
+    128.82047477744808
+   ],
+   "wrist_crease_end_a": [
+    39.57715133531158,
+    80.97181008902076
+   ],
+   "wrist_crease_end_b": [
+    33.345697329376854,
+    145.73442136498517
+   ],
+   "knuckle_edge_index_side": [
+    104.78486646884272,
+    70.73442136498515
+   ],
+   "knuckle_edge_little_side": [
+    129.48813056379822,
+    163.76112759643917
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 209.3259427310862,
+   "hand_breadth": 96.25081469379032,
+   "wrist_width": 65.06171561148501
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 4.687000919258649,
+   "wrist_crease_end_a": 9.452132056424322,
+   "wrist_crease_end_b": 6.195634297813586,
+   "knuckle_edge_index_side": 27.623870814568136,
+   "knuckle_edge_little_side": 18.716653964499088
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 4.64876196831317,
+   "wrist_crease_end_a": 9.582011281963004,
+   "wrist_crease_end_b": 4.8842988867410755,
+   "knuckle_edge_index_side": 27.623870814568136,
+   "knuckle_edge_little_side": 18.566849664946915
+  },
+  "landmarks": {
+   "hand_length": 2.8166979614440777,
+   "hand_breadth": 0.08713213922040097,
+   "wrist_width": -2.0617156114850133
+  },
+  "snapped": {
+   "hand_length": 5.666628199993994,
+   "hand_breadth": 1.402199141478036,
+   "wrist_width": -1.3810888697339294
+  },
+  "direct": {
+   "hand_length": 2.674057268913799,
+   "hand_breadth": -0.25081469379031773,
+   "wrist_width": -2.0617156114850133
+  }
+ },
+ {
+  "id": "P369",
+  "secs": 11.379520177841187,
+  "_claude": {
+   "middle_fingertip": [
+    339.5,
+    188.5
+   ],
+   "wrist_crease_end_a": [
+    137,
+    150
+   ],
+   "wrist_crease_end_b": [
+    137,
+    214
+   ],
+   "knuckle_edge_index_side": [
+    234,
+    129
+   ],
+   "knuckle_edge_little_side": [
+    246,
+    227
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    339.4915254237289,
+    185.02824858757063
+   ],
+   "wrist_crease_end_a": [
+    147.28813559322035,
+    148.6440677966102
+   ],
+   "wrist_crease_end_b": [
+    139.8305084745763,
+    214.63276836158195
+   ],
+   "knuckle_edge_index_side": [
+    205.81920903954804,
+    138.36158192090397
+   ],
+   "knuckle_edge_little_side": [
+    226.61016949152545,
+    226.497175141243
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 195.961524989142,
+   "hand_breadth": 90.5546621042603,
+   "wrist_width": 66.40877053894494
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 3.4717617556722264,
+   "wrist_crease_end_a": 10.377103937259033,
+   "wrist_crease_end_b": 2.9003748075149516,
+   "knuckle_edge_index_side": 29.695053379620095,
+   "knuckle_edge_little_side": 19.396349140648976
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 3.3088683736493802,
+   "wrist_crease_end_a": 10.377103937259033,
+   "wrist_crease_end_b": 2.9003748075149516,
+   "knuckle_edge_index_side": 29.695053379620095,
+   "knuckle_edge_little_side": 19.390522718209258
+  },
+  "landmarks": {
+   "hand_length": 6.642769141066424,
+   "hand_breadth": 8.177298273319565,
+   "wrist_width": -2.4087705389449354
+  },
+  "snapped": {
+   "hand_length": 6.470905438615517,
+   "hand_breadth": 7.515607487383932,
+   "wrist_width": -2.4087705389449354
+  },
+  "direct": {
+   "hand_length": 7.038475010858008,
+   "hand_breadth": 8.445337895739698,
+   "wrist_width": -2.4087705389449354
+  }
+ },
+ {
+  "id": "P581",
+  "secs": 12.984635829925537,
+  "_claude": {
+   "middle_fingertip": [
+    245,
+    106
+   ],
+   "wrist_crease_end_a": [
+    53,
+    85
+   ],
+   "wrist_crease_end_b": [
+    54.5,
+    153.5
+   ],
+   "knuckle_edge_index_side": [
+    139,
+    64
+   ],
+   "knuckle_edge_little_side": [
+    155,
+    145
+   ]
+  },
+  "_gt": {
+   "middle_fingertip": [
+    247.2706595905989,
+    107.54359363153903
+   ],
+   "wrist_crease_end_a": [
+    49.014404852160716,
+    86.61865049279756
+   ],
+   "wrist_crease_end_b": [
+    59.85595147839272,
+    155.38286580742985
+   ],
+   "knuckle_edge_index_side": [
+    113.15390447308566,
+    65.92115238817286
+   ],
+   "knuckle_edge_little_side": [
+    149.77255496588324,
+    151.66793025018953
+   ]
+  },
+  "_gt_dims": {
+   "hand_length": 193.30447013304106,
+   "hand_breadth": 93.23859435679893,
+   "wrist_width": 69.61362252523476
+  },
+  "landmark_err_mm": {
+   "middle_fingertip": 2.7456467864069203,
+   "wrist_crease_end_a": 4.301743611643285,
+   "wrist_crease_end_b": 5.677270461030161,
+   "knuckle_edge_index_side": 25.917397255221516,
+   "knuckle_edge_little_side": 8.472748987554423
+  },
+  "landmark_err_snapped_mm": {
+   "middle_fingertip": 2.6143213296314816,
+   "wrist_crease_end_a": 4.301743611643285,
+   "wrist_crease_end_b": 5.522840269474508,
+   "knuckle_edge_index_side": 25.244253664771232,
+   "knuckle_edge_little_side": 5.725078545217203
+  },
+  "landmarks": {
+   "hand_length": -1.5960326557093651,
+   "hand_breadth": -10.67346854692687,
+   "wrist_width": -1.097201135906488
+  },
+  "snapped": {
+   "hand_length": 0.29053955930038455,
+   "hand_breadth": -0.8667612281034707,
+   "wrist_width": 0.7323479034653957
+  },
+  "direct": {
+   "hand_length": -2.3044701330410646,
+   "hand_breadth": -10.238594356798927,
+   "wrist_width": -1.61362252523476
+  }
+ }
+]

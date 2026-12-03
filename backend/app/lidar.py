@@ -19,22 +19,84 @@ class ScanError(Exception):
         self.retake = retake
 
 
-def load_scan(data: bytes, filename: str) -> tuple[trimesh.Trimesh, list[str]]:
+MESH_EXTS = ("obj", "stl", "ply", "glb", "gltf", "off")
+
+
+def load_raw(data: bytes, filename: str) -> tuple["trimesh.Trimesh | np.ndarray", list[str]]:
+    """Read a scan (or a .zip export containing one) in millimeters. Returns a mesh, or an (N, 3)
+    array for point clouds (e.g. the Fitted Scan iOS app's fused LiDAR depth)."""
     notes = []
     ext = filename.rsplit(".", 1)[-1].lower()
+    if ext == "usdz":
+        raise ScanError("USDZ scans aren't supported yet.", "Export the scan as OBJ, PLY, STL or GLB instead (all scanner apps offer one).")
+    if ext == "zip":
+        import zipfile
+
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            names = [n for n in z.namelist() if n.rsplit(".", 1)[-1].lower() in MESH_EXTS and not n.startswith("__MACOSX")]
+            if not names:
+                raise ScanError("The ZIP has no 3D model inside.", "Export the scan as OBJ, PLY, STL or GLB.")
+            name = max(names, key=lambda n: z.getinfo(n).file_size)
+            data, ext = z.read(name), name.rsplit(".", 1)[-1].lower()
+            notes.append(f"Used {name.rsplit('/', 1)[-1]} from the ZIP.")
     try:
-        m = trimesh.load(io.BytesIO(data), file_type=ext, force="mesh", process=True)
+        m = trimesh.load(io.BytesIO(data), file_type=ext, process=True)
+        if isinstance(m, trimesh.Scene):
+            m = m.to_geometry() if hasattr(m, "to_geometry") else m.dump(concatenate=True)
     except Exception as e:
         raise ScanError(f"Couldn't read the scan file ({e}).", "Export the scan as OBJ, STL, PLY or GLB and upload it again.")
-    if not isinstance(m, trimesh.Trimesh) or len(m.faces) < 500:
+    points_only = isinstance(m, trimesh.PointCloud) or (isinstance(m, trimesh.Trimesh) and len(m.faces) == 0)
+    pts = np.asarray(m.vertices, float)
+    if points_only and len(pts) < 5000:
+        raise ScanError("The scan has too few points.", "Scan a little longer, moving slowly around the arm.")
+    if not points_only and len(m.faces) < 500:
         raise ScanError("The scan has too few triangles.", "Export the scan at a higher detail level.")
-    diag = float(np.linalg.norm(m.extents))
-    if diag < 3:
-        m.apply_scale(1000.0)
+    diag = float(np.linalg.norm(np.ptp(pts, axis=0)))
+    scale = 1000.0 if diag < 3 else (10.0 if diag < 100 else 1.0)
+    if scale == 1000.0:
         notes.append("Scan was in meters; converted to millimeters.")
-    elif diag < 100:
-        m.apply_scale(10.0)
+    elif scale == 10.0:
         notes.append("Scan looked like centimeters; converted to millimeters.")
+    if points_only:
+        notes.append(f"Read {len(pts):,} LiDAR points.")
+        return pts * scale, notes
+    if scale != 1.0:
+        m.apply_scale(scale)
+    if len(m.faces) > 400_000:
+        try:
+            m = m.simplify_quadric_decimation(face_count=400_000)
+        except Exception:
+            pass
+    return m, notes
+
+
+def viz_mesh(pts: np.ndarray, voxel: float = 3.0) -> trimesh.Trimesh:
+    """A rough surface from points, only for renders and orientation (measurements use the points)."""
+    from scipy import ndimage
+    from skimage.measure import marching_cubes
+
+    while np.prod(np.ceil(np.ptp(pts, axis=0) / voxel) + 8) > 30e6:
+        voxel *= 1.25
+    lo = pts.min(0) - 4 * voxel
+    idx = np.floor((pts - lo) / voxel).astype(np.int32)
+    occ = np.zeros(idx.max(0) + 5, bool)
+    occ[idx[:, 0], idx[:, 1], idx[:, 2]] = True
+    ball = ndimage.generate_binary_structure(3, 1)
+    occ = ndimage.binary_closing(occ, structure=ball, iterations=2)
+    occ = ndimage.binary_fill_holes(occ)
+    verts, faces, _, _ = marching_cubes(np.pad(occ, 1).astype(np.float32), 0.5, spacing=(voxel,) * 3)
+    m = trimesh.Trimesh(verts + lo - voxel, faces[:, ::-1], process=True)
+    if len(m.faces) > 150_000:
+        try:
+            m = m.simplify_quadric_decimation(face_count=150_000)
+        except Exception:
+            pass
+    return m
+
+
+def finalize_scan(m: trimesh.Trimesh) -> tuple[trimesh.Trimesh, list[str]]:
+    """Largest piece, decimated, sanity-checked as a forearm."""
+    notes = []
     comps = trimesh.graph.connected_components(m.face_adjacency, nodes=np.arange(len(m.faces)), min_len=1)
     if len(comps) > 1:
         big = max(comps, key=len)
@@ -189,3 +251,122 @@ def guess_orientation(m: trimesh.Trimesh, views: ScanViews) -> dict:
     win = (frac > 0.2) & (frac < 0.55) & ~np.isnan(width)
     wrist = float(bins[win][np.argmin(width[win])] + 1) if win.any() else L * 0.3
     return {"hand_end": hand_end, "wrist_tick_mm": wrist, "dorsal_view": 1}
+
+
+# ---------------------------------------------------------------- point clouds
+
+def _fit_ellipse(P: np.ndarray):
+    """Halir-Flusser direct least-squares ellipse fit. Returns conic coefficients or None."""
+    x, y = P[:, 0], P[:, 1]
+    mx, my = x.mean(), y.mean()
+    sx = max(np.ptp(x), 1e-6)
+    xn, yn = (x - mx) / sx, (y - my) / sx
+    D1 = np.stack([xn * xn, xn * yn, yn * yn], 1)
+    D2 = np.stack([xn, yn, np.ones_like(xn)], 1)
+    S1, S2, S3 = D1.T @ D1, D1.T @ D2, D2.T @ D2
+    try:
+        T = -np.linalg.solve(S3, S2.T)
+    except np.linalg.LinAlgError:
+        return None
+    M = S1 + S2 @ T
+    M = np.array([M[2] / 2, -M[1], M[0] / 2])
+    w, v = np.linalg.eig(M)
+    v = np.real(v)
+    cond = 4 * v[0] * v[2] - v[1] ** 2
+    ok = np.nonzero(cond > 0)[0]
+    if not len(ok):
+        return None
+    a1 = v[:, ok[0]]
+    a, b, c = a1
+    d, e, f = T @ a1
+    # undo normalization: x = mx + sx*xn
+    A, B, C = a / sx**2, b / sx**2, c / sx**2
+    Dc = d / sx - 2 * A * mx - B * my
+    Ec = e / sx - 2 * C * my - B * mx
+    Fc = f + A * mx**2 + B * mx * my + C * my**2 - d * mx / sx - e * my / sx
+    return A, B, C, Dc, Ec, Fc
+
+
+def _ellipse_center_radius(conic):
+    A, B, C, D, E, F = conic
+    den = B * B - 4 * A * C
+    if abs(den) < 1e-12:
+        return None
+    x0 = (2 * C * D - B * E) / den
+    y0 = (2 * A * E - B * D) / den
+    F0 = A * x0**2 + B * x0 * y0 + C * y0**2 + D * x0 + E * y0 + F
+
+    def radius(th):
+        ct, st = np.cos(th), np.sin(th)
+        q = A * ct * ct + B * ct * st + C * st * st
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.sqrt(-F0 / q)
+
+    return np.array([x0, y0]), radius
+
+
+def section_from_points(P: np.ndarray, n: int = 180) -> np.ndarray | None:
+    """Cross-section contour from a noisy, partial ring of points: ellipse fit for the center and the
+    unseen side, median radius per angle where there's data (unbiased by noise)."""
+    if len(P) < 60:
+        return None
+    conic = _fit_ellipse(P)
+    er = _ellipse_center_radius(conic) if conic is not None else None
+    if er is None:
+        return None
+    c, radius = er
+    d = P - c
+    th = np.mod(np.arctan2(d[:, 1], d[:, 0]), 2 * np.pi)
+    r = np.linalg.norm(d, axis=1)
+    bins = np.minimum((th / (2 * np.pi) * n).astype(int), n - 1)
+    med = np.full(n, np.nan)
+    order = np.argsort(bins)
+    bs, rs = bins[order], r[order]
+    cuts = np.searchsorted(bs, np.arange(n + 1))
+    for i in range(n):
+        seg = rs[cuts[i] : cuts[i + 1]]
+        if len(seg) >= 3:
+            med[i] = np.median(seg)
+    ang = angles(n)
+    model = radius(ang)
+    if not np.all(np.isfinite(model)) or model.max() > 200:
+        return None
+    seen = ~np.isnan(med)
+    if seen.mean() < 0.35:
+        return None
+    ratio = np.median(med[seen] / model[seen])
+    rr = np.where(seen, med, model * ratio)
+    # reject outlier bins (stray points) relative to the model
+    bad = np.abs(rr - model * ratio) > 0.25 * model * ratio
+    rr[bad] = (model * ratio)[bad]
+    rr = smooth_circular(rr, 5)
+    return np.stack([c[0] + rr * np.cos(ang), c[1] + rr * np.sin(ang)], axis=1)
+
+
+def build_limb_points(pts: np.ndarray, views: ScanViews, hand_end: str, wrist_tick: float, dorsal_view: int) -> LimbModel:
+    E = views.axes
+    e1, e3 = E[:, 0], E[:, 2]
+    z_axis = -e1 if hand_end == "top" else e1
+    y_axis = e3 if dorsal_view == 1 else -e3
+    x_axis = np.cross(y_axis, z_axis)
+    origin = views.center + e1 * (views.s_top - wrist_tick)
+    R = np.stack([x_axis, y_axis, z_axis])
+    v = (pts - origin) @ R.T
+    order = np.argsort(v[:, 2])
+    v = v[order]
+    zs, cs = [], []
+    for z in np.arange(v[:, 2].min() + 3, v[:, 2].max() - 3, 1.5):
+        a, b = np.searchsorted(v[:, 2], [z - 1.5, z + 1.5])
+        c = section_from_points(v[a:b, :2])
+        if c is not None:
+            zs.append(z)
+            cs.append(c)
+    if len(zs) < 40:
+        raise ScanError("Couldn't slice the scan into a forearm shape.", "Scan slowly all the way around the arm, from the hand to the elbow.")
+    from scipy.ndimage import median_filter, uniform_filter1d
+
+    C = np.stack(cs)
+    C = median_filter(C, size=(5, 1, 1), mode="nearest")
+    C = uniform_filter1d(C, 3, axis=0, mode="nearest")
+    limb = LimbModel(z=np.array(zs), contours=C, source="lidar", uncertainty_mm=2.0)
+    return limb

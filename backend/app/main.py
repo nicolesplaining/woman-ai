@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -34,6 +34,21 @@ from .pipeline import JOBS, SAMPLES_DIR, InputError, Inputs, sample_inputs, subm
 from .sizing import ansur_summary, population_check  # noqa: E402
 
 app = FastAPI(title="Fitted")
+ACCESS_CODE = os.environ.get("FITTED_ACCESS_CODE", "").strip()
+
+
+def _is_local(request) -> bool:
+    """A browser on this machine (not a request relayed by the public tunnel or a proxy)."""
+    h = request.headers
+    if h.get("cf-connecting-ip") or h.get("x-forwarded-for") or h.get("x-forwarded-host"):
+        return False
+    return bool(request.client) and request.client.host in ("127.0.0.1", "::1", "localhost")
+
+
+def _check_code(request) -> None:
+    """When FITTED_ACCESS_CODE is set (hosted demo), runs that call Claude need the code, except from this machine."""
+    if ACCESS_CODE and not _is_local(request) and request.headers.get("x-access-code", "").strip() != ACCESS_CODE:
+        raise HTTPException(401, "Access code required")
 MAX_UPLOAD = 60 * 1024 * 1024
 
 
@@ -46,12 +61,13 @@ def _meta() -> dict:
         "ansur": ansur_summary(),
         "base": PALM_BASE,
         "ai_available": ai.available(),
+        "access_required": bool(ACCESS_CODE),
     }
 
 
 @app.get("/api/meta")
-def meta():
-    return _meta()
+def meta(request: Request):
+    return {**_meta(), "access_required": bool(ACCESS_CODE) and not _is_local(request)}
 
 
 @app.get("/api/marker-sheet")
@@ -87,6 +103,7 @@ async def _read(f: Optional[UploadFile]) -> Optional[bytes]:
 
 @app.post("/api/jobs")
 async def create_job(
+    request: Request,
     payload: str = Form(...),
     top: Optional[UploadFile] = File(None),
     side: Optional[UploadFile] = File(None),
@@ -94,6 +111,7 @@ async def create_job(
     scan: Optional[UploadFile] = File(None),
     refs: list[UploadFile] = File(default=[]),
 ):
+    _check_code(request)
     try:
         p = json.loads(payload)
     except json.JSONDecodeError:
@@ -173,6 +191,86 @@ def approve(job_id: str, body: dict):
 
     job.approved = {"name": name, "at": time.time()}
     return {"ok": True}
+
+
+# ---------------------------------------------------------------- phone hand-off
+# The desktop page shows a QR code; the phone opens /phone.html, takes photos or uploads a scan,
+# and the desktop page picks the files up by polling.
+import socket  # noqa: E402
+import time as _time  # noqa: E402
+import uuid as _uuid  # noqa: E402
+
+import segno  # noqa: E402
+from fastapi import Request  # noqa: E402
+
+HANDOFF: dict[str, dict] = {}
+HANDOFF_KEYS = {"top", "side", "sound", "scan"}
+
+
+def _lan_ip() -> str:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("10.255.255.255", 1))  # no packets are sent; this just picks the outgoing interface
+        return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    finally:
+        s.close()
+
+
+@app.post("/api/handoff")
+def handoff_create(request: Request, mode: str = "photo"):
+    _check_code(request)
+    for k in [k for k, v in HANDOFF.items() if _time.time() - v["created"] > 3600]:
+        HANDOFF.pop(k, None)
+    hid = _uuid.uuid4().hex[:10]
+    HANDOFF[hid] = {"created": _time.time(), "files": {}}
+    # Behind a hosting proxy use the public https address; on a laptop, swap localhost for the Wi-Fi address.
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "localhost:8000").split(",")[0].strip()
+    name, _, port = host.partition(":")
+    if name in ("localhost", "127.0.0.1", "[::1]"):
+        host = f"{_lan_ip()}:{port or 8000}"
+    url = f"{scheme}://{host}/phone.html?h={hid}&mode={'lidar' if mode == 'lidar' else 'photo'}"
+    return {"id": hid, "phone_url": url, "qr": f"/api/handoff/{hid}/qr.svg?u={url}"}
+
+
+@app.get("/api/handoff/{hid}/qr.svg")
+def handoff_qr(hid: str, u: str):
+    if hid not in HANDOFF or f"h={hid}" not in u:
+        raise HTTPException(404)
+    buf = __import__("io").BytesIO()
+    segno.make(u, error="m").save(buf, kind="svg", scale=8, border=2, dark="#16161a")
+    return Response(buf.getvalue(), media_type="image/svg+xml")
+
+
+@app.get("/api/handoff/{hid}")
+def handoff_status(hid: str):
+    h = HANDOFF.get(hid)
+    if not h:
+        raise HTTPException(404)
+    return {"files": [{"key": k, "filename": v["filename"], "size": len(v["data"]), "at": v["at"]} for k, v in h["files"].items()]}
+
+
+@app.post("/api/handoff/{hid}/upload")
+async def handoff_upload(hid: str, key: str = Form(...), file: UploadFile = File(...)):
+    h = HANDOFF.get(hid)
+    if not h or key not in HANDOFF_KEYS:
+        raise HTTPException(404)
+    data = await _read(file)
+    if not data:
+        raise HTTPException(400, "Empty file")
+    h["files"][key] = {"data": data, "filename": file.filename or key, "type": file.content_type or "application/octet-stream", "at": _time.time()}
+    return {"ok": True}
+
+
+@app.get("/api/handoff/{hid}/files/{key}")
+def handoff_file(hid: str, key: str):
+    h = HANDOFF.get(hid)
+    if not h or key not in h["files"]:
+        raise HTTPException(404)
+    f = h["files"][key]
+    return Response(f["data"], media_type=f["type"], headers={"X-Filename": f["filename"]})
 
 
 FRONTEND = ROOT / "frontend"

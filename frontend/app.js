@@ -48,6 +48,9 @@ async function init() {
   };
   $("#form").onsubmit = (e) => { e.preventDefault(); start(); };
   $("#sampleBtn").onclick = loadSample;
+  $("#phoneBtn").onclick = openPhone;
+  $("#phoneClose").onclick = closePhone;
+  $("#phoneModal").onclick = (e) => { if (e.target.id === "phoneModal") closePhone(); };
   $("#errBack").onclick = () => show("empty");
   $$("#resTabs button").forEach((b) => (b.onclick = () => openTab(b.dataset.tab)));
   $$("#viewSeg button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
@@ -133,21 +136,16 @@ function drawRefs() {
 function loadSample() {
   state.sample = "partial_hand";
   state.files = {};
-  const f = $("#form");
-  f.name.value = "Zoe";
-  f.age.value = 10;
-  f.sex.value = "female";
-  f.design.value = "Pink with hearts and my name on it";
   const base = "/api/samples/partial_hand/";
   if (state.mode === "photo") {
     paintDrop($(".drop[data-key=top]"), "Sample · from above", base + "A_top.jpg");
     paintDrop($(".drop[data-key=side]"), "Sample · from the side", base + "B_side.jpg");
     paintDrop($('[data-pane=photo] .drop[data-key=sound]'), "Sample · other hand", base + "C_sound.jpg");
   } else {
-    paintDrop($(".drop[data-key=scan]"), "Sample · scan.ply", null);
+    paintDrop($(".drop[data-key=scan]"), "Sample · raw scan (with table)", null);
     paintDrop($('[data-pane=lidar] .drop[data-key=sound]'), "Sample · other hand", base + "C_sound.jpg");
   }
-  $("#goBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("#form").name.focus({ preventScroll: true });
 }
 
 // ---------------------------------------------------------------- submit + poll
@@ -166,6 +164,12 @@ async function start() {
     if (state.mode === "photo" && !state.files.top) return flashDrop(".drop[data-key=top]");
     if (state.mode === "lidar" && !state.files.scan) return flashDrop(".drop[data-key=scan]");
   }
+  // show progress right away while the files upload
+  state.t0 = Date.now();
+  show("run");
+  $("#runTitle").textContent = "Building the kit…";
+  $("#output").scrollTop = 0;
+  drawSteps(provisionalSteps(state.mode));
   const fd = new FormData();
   fd.append("payload", JSON.stringify(payload));
   for (const [k, file] of Object.entries(state.files)) fd.append(k, file);
@@ -173,14 +177,12 @@ async function start() {
   $("#goBtn").disabled = true;
   $("#goBtn").textContent = "Starting…";
   try {
-    const res = await fetch("/api/jobs", { method: "POST", body: fd });
+    const res = await fetch("/api/jobs", { method: "POST", body: fd, headers: await codeHeader() });
+    if (res.status === 401) { forgetCode(); throw new Error("That access code didn't work. Press Generate again to re-enter it."); }
     if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
     const { id } = await res.json();
     state.job = id;
-    state.t0 = Date.now();
     history.replaceState(null, "", `#job=${id}`);
-    show("run");
-    $("#runTitle").textContent = "Building the kit…";
     poll();
   } catch (e) {
     showError({ message: String(e.message || e) });
@@ -198,14 +200,37 @@ function flashDrop(sel) {
 
 async function poll() {
   clearTimeout(state.poll);
-  const res = await fetch(`/api/jobs/${state.job}`);
-  if (!res.ok) { history.replaceState(null, "", location.pathname); return show("empty"); }
+  let res;
+  try {
+    res = await fetch(`/api/jobs/${state.job}`);
+  } catch (e) {
+    // server unreachable for a moment (e.g. restarting): keep trying
+    state.poll = setTimeout(poll, 2000);
+    return;
+  }
+  if (res.status === 404) {
+    history.replaceState(null, "", location.pathname);
+    return showError({ message: "This run was interrupted because the server restarted.", retake: "Press Generate print kit again. Your inputs are still filled in." });
+  }
+  if (!res.ok) { state.poll = setTimeout(poll, 2000); return; }
   const v = await res.json();
   drawSteps(v.steps);
   $("#timer").textContent = `${Math.round((Date.now() - state.t0) / 1000)}s`;
-  if (v.status === "done") return showResult(v.result, v);
+  if (v.status === "done") {
+    showResult(v.result, v);
+    if (!v.result.packet_ready) state.poll = setTimeout(pollPacket, 1500);
+    return;
+  }
   if (v.status === "error") return showError(v.error);
   state.poll = setTimeout(poll, 900);
+}
+
+function provisionalSteps(mode) {
+  const labels = mode === "lidar"
+    ? ["Read and clean up the scan", "Check the scan with Claude", "Slice the scan into a limb model"]
+    : ["Read and straighten the photos", "Check the photos with Claude", "Measure the arm"];
+  labels.push("Size the hand and plan the device", "Design the look", "Generate the parts", "Check printability", "Write the build guide");
+  return labels.map((label, i) => ({ label, status: i === 0 ? "running" : "pending", detail: i === 0 ? "Uploading…" : "", ai: "", ms: 0 }));
 }
 
 function drawSteps(steps) {
@@ -229,6 +254,7 @@ function show(which) {
 
 function showError(err) {
   show("error");
+  $("#errTitle").textContent = err?.photo ? "We need another photo" : "Let's try that again";
   $("#errMsg").textContent = err?.message || "Something went wrong.";
   $("#errRetake").textContent = err?.retake || "";
   if (err?.photo) {
@@ -378,10 +404,33 @@ function renderPrint(r) {
   ${r.plan.volunteer_checks?.length ? `<div class="box claude" style="margin-top:12px"><h3>Volunteer checks</h3><ul class="md">${r.plan.volunteer_checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}`;
 }
 
+async function pollPacket() {
+  let v;
+  try {
+    const res = await fetch(`/api/jobs/${state.job}`);
+    if (res.status === 404) return;
+    v = await res.json();
+  } catch (e) {
+    state.poll = setTimeout(pollPacket, 2000);
+    return;
+  }
+  if (v.status === "done" && v.result.packet_ready) {
+    state.result = v.result;
+    renderGuide(v.result);
+    renderFiles(v.result, v);
+    return;
+  }
+  state.poll = setTimeout(pollPacket, 1500);
+}
+
 function renderGuide(r) {
+  if (!r.packet_ready) {
+    $("#pGuide").innerHTML = `<div class="box"><p class="st-ai" style="margin:0">Writing the build guide and the note for the family…</p></div>`;
+    return;
+  }
   const p = r.packet || {};
   $("#pGuide").innerHTML = `
-    ${p.recipient_summary ? `<div class="recipient"><b>For ${esc(r.recipient.name || "the recipient")} · ${esc(p.recipient_language || "")}</b>${esc(p.recipient_summary)}</div>` : ""}
+    ${p.recipient_summary ? `<div class="recipient"><b>Note for ${esc(r.recipient.name ? r.recipient.name + "'s" : "the")} family · ${esc(p.recipient_language || "")}</b>${esc(p.recipient_summary)}</div>` : ""}
     <div class="box md">${DOMPurify.sanitize(marked.parse(p.volunteer_guide_markdown || ""))}</div>`;
 }
 
@@ -494,4 +543,65 @@ function hint(text) {
   h.textContent = text;
   document.body.appendChild(h);
   setTimeout(() => h.remove(), 4500);
+}
+
+// ---------------------------------------------------------------- phone hand-off
+const PHONE_LABEL = { top: "A · from above", side: "B · from the side", sound: "C · other hand", scan: "LiDAR scan" };
+
+async function openPhone() {
+  const hr = await fetch(`/api/handoff?mode=${state.mode}`, { method: "POST", headers: await codeHeader() });
+  if (hr.status === 401) { forgetCode(); return; }
+  const r = await hr.json();
+  state.handoff = { id: r.id, seen: {} };
+  $("#phoneQr").src = `/api/handoff/${r.id}/qr.svg?u=${encodeURIComponent(r.phone_url)}`;
+  $("#phoneUrl").textContent = r.phone_url;
+  $("#phoneStatus").innerHTML = `<li class="wait">Waiting for your phone…</li>`;
+  $("#phoneModal").hidden = false;
+  pollPhone();
+}
+
+function closePhone() {
+  $("#phoneModal").hidden = true;
+  clearTimeout(state.phonePoll);
+}
+
+async function pollPhone() {
+  clearTimeout(state.phonePoll);
+  const h = state.handoff;
+  if (!h || $("#phoneModal").hidden) return;
+  try {
+    const st = await (await fetch(`/api/handoff/${h.id}`)).json();
+    for (const f of st.files) {
+      if (h.seen[f.key] === f.at) continue;
+      h.seen[f.key] = f.at;
+      const res = await fetch(`/api/handoff/${h.id}/files/${f.key}`);
+      const blob = await res.blob();
+      const file = new File([blob], f.filename, { type: blob.type });
+      if (f.key === "scan" && state.mode !== "lidar") $('#modeTabs [data-mode="lidar"]').click();
+      if (f.key !== "scan" && state.mode !== "photo" && f.key !== "sound") $('#modeTabs [data-mode="photo"]').click();
+      const drop = $(`[data-pane="${state.mode}"] .drop[data-key="${f.key}"]`) || $(`.drop[data-key="${f.key}"]`);
+      setFile(drop, f.key, file);
+    }
+    const got = Object.keys(h.seen);
+    $("#phoneStatus").innerHTML =
+      got.map((k) => `<li class="ok">${PHONE_LABEL[k] || k} received</li>`).join("") +
+      (got.includes("scan") || ["top", "side", "sound"].every((k) => got.includes(k)) ? "" : `<li class="wait">Waiting for ${got.length ? "more" : "your phone"}…</li>`);
+  } catch (e) {
+    console.warn(e);
+  }
+  state.phonePoll = setTimeout(pollPhone, 1500);
+}
+
+// ---------------------------------------------------------------- access code (hosted demo only)
+const CODE_KEY = "fitted-access-code";
+function storedCode() { try { return localStorage.getItem(CODE_KEY) || ""; } catch { return ""; } }
+function forgetCode() { try { localStorage.removeItem(CODE_KEY); } catch {} }
+async function codeHeader() {
+  if (!state.meta?.access_required) return {};
+  let code = storedCode();
+  if (!code) {
+    code = (window.prompt("Enter the Fitted demo access code") || "").trim();
+    try { localStorage.setItem(CODE_KEY, code); } catch {}
+  }
+  return { "X-Access-Code": code };
 }

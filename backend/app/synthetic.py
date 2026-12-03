@@ -30,11 +30,17 @@ SOUND = {
 }
 
 
-def arm_model(hand: dict, n: int = 160, step: float = 1.0, k: float = 1.0) -> LimbModel:
-    """k scales every dimension (0.8 is roughly a 10-year-old)."""
-    zs = np.concatenate([hand["z"][:-1], FOREARM["z"]]) * k
-    ws = np.concatenate([hand["w"][:-1], FOREARM["w"]]) * k
-    ds = np.concatenate([hand["d"][:-1], FOREARM["d"]]) * k
+UPPER_ARM = {"z": [290, 330, 440], "w": [76, 72, 70], "d": [66, 70, 74]}
+
+
+def arm_model(hand: dict, n: int = 160, step: float = 1.0, k: float = 1.0, upper: bool = False) -> LimbModel:
+    """k scales every dimension (0.8 is roughly a 10-year-old). upper=True continues past the elbow."""
+    fz, fw, fd = FOREARM["z"], FOREARM["w"], FOREARM["d"]
+    if upper:
+        fz, fw, fd = fz + UPPER_ARM["z"], fw + UPPER_ARM["w"], fd + UPPER_ARM["d"]
+    zs = np.concatenate([hand["z"][:-1], fz]) * k
+    ws = np.concatenate([hand["w"][:-1], fw]) * k
+    ds = np.concatenate([hand["d"][:-1], fd]) * k
     z = np.arange(zs[0], zs[-1] + 1e-6, step)
     from scipy.interpolate import PchipInterpolator
 
@@ -156,3 +162,55 @@ def truth(arm: LimbModel, hand: dict) -> dict:
         wd = arm.width_depth(z)
         out["profiles"][str(z)] = {"width": round(wd[0], 2), "depth": round(wd[1], 2), "circumference": round(arm.circumference(z), 2)}
     return out
+
+
+def raw_room_scan(arm: LimbModel, seed: int = 0) -> trimesh.Trimesh:
+    """An uncropped scan: the arm (with upper arm) lying on a table next to a mug, all one file."""
+    rng = np.random.default_rng(seed)
+    scene = _room_scene(arm)
+    scene.vertices += rng.normal(0, 0.35, scene.vertices.shape)
+    scene.apply_transform(trimesh.transformations.random_rotation_matrix(rng.random(3)))
+    scene.apply_translation(rng.uniform(-300, 300, 3))
+    scene.apply_scale(0.001)
+    return scene
+
+
+def lidar_points(arm: LimbModel, seed: int = 0, n: int = 600_000, noise: float = 1.2) -> trimesh.PointCloud:
+    """What the iOS capture app sends: fused depth points (meters) of the visible surface only."""
+    rng = np.random.default_rng(seed)
+    scene = _room_scene(arm)
+    pts, fi = trimesh.sample.sample_surface(scene, n, seed=seed)
+    visible = scene.face_normals[fi][:, 1] > -0.25  # the camera never sees the underside resting on the table
+    pts = pts[visible] + rng.normal(0, noise, (visible.sum(), 3))
+    pc = trimesh.PointCloud(pts)
+    T = trimesh.transformations.random_rotation_matrix(rng.random(3))
+    pc.apply_transform(T)
+    pc.apply_scale(0.001)
+    return pc
+
+
+def _room_scene(arm: LimbModel) -> trimesh.Trimesh:
+    m = arm.to_trimesh()
+    # bend the upper arm up off the table at the elbow, like a real seated scan
+    v = m.vertices.copy()
+    z_e = 0.8 * 262.0 if v[:, 2].max() < 400 else 262.0
+    y_c = 0.0
+    t = np.clip((v[:, 2] - z_e) / 45.0, 0, 1)
+    ang = np.radians(38.0) * t
+    dz, dy = v[:, 2] - z_e, v[:, 1] - y_c
+    bend = v[:, 2] > z_e
+    v[bend, 2] = z_e + dz[bend] * np.cos(ang[bend]) - dy[bend] * np.sin(ang[bend])
+    v[bend, 1] = y_c + dz[bend] * np.sin(ang[bend]) + dy[bend] * np.cos(ang[bend])
+    m = trimesh.Trimesh(v, m.faces, process=False)
+    forearm = v[v[:, 2] < z_e]
+    ymin = forearm[:, 1].min()
+    # table under the arm (arm frame: y up), plus a mug off to the side
+    lo, hi = forearm.min(0), v.max(0)
+    tw, tl = (hi[0] - lo[0]) + 360, (hi[2] - lo[2]) + 260
+    table = trimesh.creation.box([tw, 18.0, tl])
+    table.apply_translation([(lo[0] + hi[0]) / 2 + 60, ymin - 9.0 - 0.6, (lo[2] + hi[2]) / 2])
+    table = table.subdivide().subdivide().subdivide()
+    mug = trimesh.creation.cylinder(radius=38, height=95, sections=64).subdivide().subdivide()
+    mug.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    mug.apply_translation([hi[0] + 110, ymin + 47.5, (lo[2] + hi[2]) / 2 - 40])
+    return trimesh.util.concatenate([m, table, mug])
