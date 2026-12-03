@@ -7,9 +7,9 @@
   --muted: #74747f;
   --line: #e7e4dd;
   --line-2: #efede8;
-  --accent: #5b3df5;
+  --accent: #16161a;
   --accent-ink: #ffffff;
-  --accent-soft: #efebff;
+  --accent-soft: #eeece7;
   --teal: #0e9f8a;
   --teal-soft: #e3f6f2;
   --warn: #a86200;
@@ -32,9 +32,9 @@
     --muted: #9a99a3;
     --line: #2b2a31;
     --line-2: #24232a;
-    --accent: #8c76ff;
-    --accent-ink: #120f24;
-    --accent-soft: #241e45;
+    --accent: #f2f1ee;
+    --accent-ink: #111114;
+    --accent-soft: #26252b;
     --teal: #3cc7b1;
     --teal-soft: #12302b;
     --warn: #f0b252;
@@ -55,7 +55,8 @@ body {
   font: 15px/1.5 Inter, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
 a:hover { text-decoration: underline; }
 h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -74,7 +75,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
   padding: 12px 28px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); }
+.logo { width: 24px; height: 24px; display: block; flex: none; }
+.logo-bg { fill: var(--ink); }
+.logo-fg { stroke: var(--bg); }
 .brand-name { font-weight: 650; font-size: 17px; letter-spacing: -0.02em; }
 .brand-tag { color: var(--muted); font-size: 13px; }
 .topnav { display: flex; gap: 10px; align-items: center; }
@@ -84,7 +87,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .menu-pop { position: absolute; right: 0; top: 38px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; min-width: 170px; }
 .menu-pop a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--ink); font-size: 14px; }
 .menu-pop a:hover { background: var(--accent-soft); text-decoration: none; }
-.pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink-2); }
 .pill.off { background: var(--warn-soft); color: var(--warn); }
 
 /* ---------- layout ---------- */
@@ -168,7 +171,7 @@ details.card.plain { padding: 12px 18px; }
 .btn { border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 650; font-size: 14px; transition: transform .05s, filter .15s, background .15s; }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { filter: brightness(1.06); }
+.btn.primary:hover { opacity: .88; }
 .btn.primary:disabled { filter: grayscale(.6) opacity(.6); cursor: default; }
 .btn.secondary { background: var(--surface); border: 1px solid var(--line); }
 .btn.secondary:hover { border-color: var(--accent); }
