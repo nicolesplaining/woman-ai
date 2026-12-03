@@ -283,6 +283,15 @@ def handoff_file(hid: str, key: str):
     return Response(f["data"], media_type=f["type"], headers={"X-Filename": f["filename"]})
 
 
+class FreshStatic(StaticFiles):
+    """Make browsers revalidate the frontend on every load, so a redeploy shows up at once."""
+
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 FRONTEND = ROOT / "frontend"
 if FRONTEND.exists():
-    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+    app.mount("/", FreshStatic(directory=FRONTEND, html=True), name="frontend")

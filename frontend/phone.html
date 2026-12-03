@@ -6,25 +6,25 @@
   <title>Fitted</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     body { padding: 0 16px 40px; max-width: 560px; margin: 0 auto; }
     .p-head { display: flex; align-items: center; gap: 10px; padding: 18px 0 8px; }
-    .p-head h1 { font-size: 20px; }
+    .p-head h1 { font-family: var(--mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
     .p-lead { color: var(--ink-2); margin: 4px 0 18px; font-size: 15px; }
-    .shot { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer; }
-    .shot .ph { width: 72px; height: 72px; border-radius: 12px; background: var(--surface-2) center/cover; border: 1px solid var(--line); display: grid; place-items: center; font-size: 26px; }
-    .shot b { display: block; font-size: 15.5px; }
+    .shot { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); padding: 12px; margin-bottom: -1px; cursor: pointer; }
+    .shot .ph { width: 72px; height: 72px; background: var(--surface-2) center/cover; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--mono); font-size: 18px; color: var(--orange); }
+    .shot b { display: block; font-size: 15px; font-weight: 500; }
     .shot span { font-size: 13px; color: var(--muted); }
     .shot .st { font-size: 12px; font-weight: 650; margin-top: 4px; color: var(--muted); }
     .shot.sent { border-color: var(--teal); }
     .shot.sent .st { color: var(--teal); }
     .shot.busy .st { color: var(--accent); }
-    .tips { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+    .tips { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; font-size: 14px; color: var(--ink-2); margin-top: 14px; }
     .tips ol { margin: 6px 0 0; padding-left: 18px; }
     .tips li { margin: 4px 0; }
-    .done { text-align: center; padding: 18px; background: var(--teal-soft); border-radius: 16px; margin-top: 14px; font-weight: 600; }
+    .done { text-align: center; padding: 14px; border: 1px solid var(--ink); margin-top: 14px; font-family: var(--mono); }
   </style>
 </head>
 <body>
@@ -37,17 +37,17 @@
   <section data-p="photo">
     <p class="p-lead">Lay the arm on the printed marker sheet, wrist near the top. Hold the phone about 1 m above it with 2× zoom.</p>
     <label class="shot" data-key="top"><input type="file" accept="image/*" capture="environment" hidden />
-      <div class="ph">📷</div><div><b>A · From above</b><span>Palm down, whole sheet in view</span><div class="st">Tap to take</div></div></label>
+      <div class="ph">A</div><div><b>From above</b><span>Palm down, whole sheet in view</span><div class="st">Tap to take</div></div></label>
     <label class="shot" data-key="side"><input type="file" accept="image/*" capture="environment" hidden />
-      <div class="ph">📷</div><div><b>B · From the side</b><span>Arm on its side, thumb up</span><div class="st">Tap to take</div></div></label>
+      <div class="ph">B</div><div><b>From the side</b><span>Arm on its side, thumb up</span><div class="st">Tap to take</div></div></label>
     <label class="shot" data-key="sound"><input type="file" accept="image/*" capture="environment" hidden />
-      <div class="ph">📷</div><div><b>C · Other hand</b><span>Flat, fingers together</span><div class="st">Tap to take</div></div></label>
+      <div class="ph">C</div><div><b>Other hand</b><span>Flat, fingers together</span><div class="st">Tap to take</div></div></label>
   </section>
 
   <section data-p="lidar" hidden>
     <p class="p-lead">Scan with your phone's scanner app, then send the file here. It's fine to leave the table in. Fitted crops it for you.</p>
     <label class="shot" data-key="scan"><input type="file" accept=".obj,.ply,.stl,.glb,.gltf,.zip,model/*,application/octet-stream" hidden />
-      <div class="ph">🧊</div><div><b>Upload scan</b><span>OBJ, PLY, STL, GLB or ZIP</span><div class="st">Tap to choose</div></div></label>
+      <div class="ph">3D</div><div><b>Upload scan</b><span>OBJ, PLY, STL, GLB or ZIP</span><div class="st">Tap to choose</div></div></label>
     <div class="tips"><b>How to scan</b>
       <ol>
         <li>Open Polycam, Scaniverse or 3d Scanner App and pick LiDAR mode.</li>

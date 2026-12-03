@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316161A'/%3E%3Cpath d='M10 22V12a2 2 0 0 1 4 0v6m0-7a2 2 0 0 1 4 0v7m0-6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-1a7 7 0 0 1-5-2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     {
@@ -26,8 +26,9 @@
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo-bg"/><path d="M10 22V12a2 2 0 0 1 4 0v6m0-7a2 2 0 0 1 4 0v7m0-6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-1a7 7 0 0 1-5-2" fill="none" class="logo-fg" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="brand-name">Fitted</span>
     </div>
+    <div class="sheet-info"><span id="sheetInfo">sheet 01 · new fitting</span><span class="sheet-status" id="sheetStatus">ready</span></div>
     <nav class="topnav">
-      <button class="ghost" id="sampleBtn" type="button">Try sample</button>
+      <button class="ghost sample-btn" id="sampleBtn" type="button">Try sample data</button>
       <div class="menu">
         <button class="ghost" id="sheetBtn" aria-haspopup="true">Marker sheet ▾</button>
         <div class="menu-pop" id="sheetMenu" hidden>
@@ -35,7 +36,7 @@
           <a href="/api/marker-sheet?paper=a4">A4 (PDF)</a>
         </div>
       </div>
-      <span class="pill" id="aiPill">Claude Opus 5.5</span>
+      <span class="pill" id="aiPill">claude opus 5.5</span>
     </nav>
   </header>
 
@@ -45,7 +46,7 @@
 
       <form id="form" autocomplete="off">
         <div class="card">
-          <div class="card-h"><span class="num">1</span><h2>Who it's for</h2></div>
+          <div class="card-h"><span class="num">01</span><h2>Who it's for</h2></div>
           <div class="grid2">
             <label>First name <span class="opt">optional</span><input name="name" placeholder="Maya" /></label>
             <label>Age<input name="age" type="number" min="3" max="99" placeholder="9" /></label>
@@ -75,11 +76,11 @@
         </div>
 
         <div class="card">
-          <div class="card-h"><span class="num">2</span><h2>The arm</h2></div>
+          <div class="card-h"><span class="num">02</span><h2>The arm</h2></div>
           <div class="tabs" role="tablist" id="modeTabs">
             <button type="button" role="tab" data-mode="photo" class="on">Photos</button>
             <button type="button" role="tab" data-mode="lidar">LiDAR scan</button>
-            <button type="button" class="phone-btn" id="phoneBtn">📱 Use your phone</button>
+            <button type="button" class="phone-btn" id="phoneBtn">Use phone →</button>
           </div>
 
           <div data-pane="photo">
@@ -131,7 +132,7 @@
         </div>
 
         <div class="card">
-          <div class="card-h"><span class="num">3</span><h2>Make it theirs</h2></div>
+          <div class="card-h"><span class="num">03</span><h2>Make it theirs</h2></div>
           <label>Describe the look <span class="opt">optional</span>
             <textarea name="design" rows="2" placeholder="Purple and teal with stars, and my name on it"></textarea>
           </label>
@@ -160,7 +161,7 @@
           </div>
         </details>
 
-        <button class="btn primary big" id="goBtn" type="submit">Generate print kit</button>
+        <button class="btn primary big" id="goBtn" type="submit">Build kit →</button>
         <p class="fine">Not a medical device. A volunteer reviews the fit before anything is printed.</p>
       </form>
     </section>

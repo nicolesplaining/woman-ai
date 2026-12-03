@@ -14,7 +14,7 @@ async function init() {
   try {
     state.meta = await (await fetch("/api/meta")).json();
     if (!state.meta.ai_available) {
-      $("#aiPill").textContent = "Claude offline";
+      $("#aiPill").textContent = "claude offline";
       $("#aiPill").classList.add("off");
     }
     const demo = await (await fetch("demo/demo.json")).json();
@@ -47,6 +47,9 @@ async function init() {
     drawRefs();
   };
   $("#form").onsubmit = (e) => { e.preventDefault(); start(); };
+  $("#form").addEventListener("input", sheetInfo);
+  $$(".seg[data-name=side] button").forEach((b) => b.addEventListener("click", sheetInfo));
+  sheetInfo();
   $("#sampleBtn").onclick = loadSample;
   $("#phoneBtn").onclick = openPhone;
   $("#phoneClose").onclick = closePhone;
@@ -188,7 +191,7 @@ async function start() {
     showError({ message: String(e.message || e) });
   } finally {
     $("#goBtn").disabled = false;
-    $("#goBtn").textContent = "Generate print kit";
+    $("#goBtn").textContent = "Build kit →";
   }
 }
 
@@ -210,7 +213,7 @@ async function poll() {
   }
   if (res.status === 404) {
     history.replaceState(null, "", location.pathname);
-    return showError({ message: "This run was interrupted because the server restarted.", retake: "Press Generate print kit again. Your inputs are still filled in." });
+    return showError({ message: "This run was interrupted because the server restarted.", retake: "Press Build kit again. Your inputs are still filled in." });
   }
   if (!res.ok) { state.poll = setTimeout(poll, 2000); return; }
   const v = await res.json();
@@ -244,7 +247,19 @@ function drawSteps(steps) {
     .join("");
 }
 
+function sheetInfo() {
+  const f = $("#form");
+  const who = [f.name.value.trim() || "unnamed", f.age.value || null, state.side].filter(Boolean).join(", ");
+  $("#sheetInfo").textContent = `sheet ${state.job ? state.job.slice(0, 6) : "01"} · ${who}`;
+}
+
+function setStatus(text) {
+  $("#sheetStatus").textContent = text;
+}
+
 function show(which) {
+  setStatus({ empty: "ready", run: "measuring", error: "needs attention", done: "done" }[which] || "ready");
+  sheetInfo();
   $("#emptyState").hidden = which !== "empty";
   $("#runState").hidden = which !== "run" && which !== "done";
   $("#errorState").hidden = which !== "error";
@@ -442,7 +457,7 @@ function renderFiles(r, v) {
   state.approved = approved;
   const fileRow = (f) =>
     !approved && isPrintFile(f.name)
-      ? `<li class="locked"><span>${esc(f.label)}</span><span class="dl" title="Sign off above to download">🔒 ${f.kind.toUpperCase()}</span></li>`
+      ? `<li class="locked"><span>${esc(f.label)}</span><span class="dl" title="Sign off above to download">locked · ${f.kind.toUpperCase()}</span></li>`
       : `<li><span>${esc(f.label)}</span><a class="dl" href="${f.url}" download>${f.kind.toUpperCase()}</a></li>`;
   $("#pFiles").innerHTML = `
     <div class="box">
